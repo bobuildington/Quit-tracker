@@ -11,3 +11,22 @@
 .tok-comment{color:#71839b}.tok-string{color:#91d7ae}.tok-keyword{color:#c4a5ff;font-weight:600}.tok-builtin{color:#82baff}.tok-number{color:#ffc47b}.tok-decorator{color:#f2a6d5}
 body.light-mode{--bg:#f4f6fb;--panel:#fff;--panel2:#eef1f8;--line:#dce2ed;--text:#20283a;--muted:#64718a;color-scheme:light}
 body.light-mode .sidebar{background:#fff;border-color:#dce2ed}body.light-mode .topbar{background:#ffffffed;border-color:#dce2ed}body.light-mode .nav-item{color:#58657b}body.light-mode .nav-item:hover,body.light-mode .nav-item.active{background:#eef0fb;color:#332b64}body.light-mode .hero{background:radial-gradient(ellipse at 83% 35%,#8b7cf626,transparent 38%),linear-gradient(120deg,#fff,#f0f2fb);border-color:#dce2ed}body.light-mode .hero p,body.light-mode .feature-card p,body.light-mode .doc-article p,body.light-mode .doc-article li,body.light-mode .lesson-content p,body.light-mode .lesson-content li{color:#5f6c82}body.light-mode .hero-code,body.light-mode .editor-panel,body.light-mode .output-panel,body.light-mode .editor-wrap textarea,body.light-mode .code-highlight,body.light-mode .console{background:#f8f9fd;color:#273248}body.light-mode .line-numbers{background:#eef1f7;color:#8792a6}body.light-mode .editor-panel,body.light-mode .workspace-grid,body.light-mode .editor-toolbar{border-color:#dce2ed}body.light-mode .editor-toolbar,body.light-mode .secondary-button,body.light-mode .tool-button,body.light-mode .quiet-button{background:#fff;color:#46536a;border-color:#d5dce8}body.light-mode .code-block{background:#f7f8fc;border-color:#dce2ed}body.light-mode .code-block pre{color:#273248}body.light-mode .notice{background:#f0f2fb;color:#58657b;border-color:#dce2ed}body.light-mode .notice b{color:#28334a}body.light-mode .docs-nav button{color:#58657b}body.light-mode .docs-nav button.active{background:#eeecff;color:#463b91}body.light-mode #save-dialog{background:#fff;color:#20283a}body.light-mode #save-form input,body.light-mode .project-toolbar input{background:#fff;color:#20283a;border-color:#d5dce8}
+
+/* Multi-file Python workspace */
+.file-workspace{display:flex;min-width:0;flex:1;min-height:0}
+.file-sidebar{width:142px;flex:0 0 142px;background:#0c1420;border-right:1px solid #263448;display:flex;flex-direction:column}
+.file-sidebar-head{height:39px;flex:0 0 39px;padding:0 9px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #253246;color:#8998ad;font-size:9px;font-weight:800;letter-spacing:1px}
+.file-sidebar-head div{display:flex;gap:3px}
+.file-sidebar-head button{border:1px solid #34445b;background:#172337;color:#c2cde0;border-radius:5px;width:22px;height:22px;cursor:pointer}
+.file-list{display:flex;flex-direction:column;gap:2px;padding:7px 5px;overflow:auto}
+.file-item{display:flex;align-items:center;gap:7px;padding:7px 6px;border:0;border-radius:5px;background:transparent;color:#a9b7ca;text-align:left;font:10px ui-monospace,monospace;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-item span{font-size:8px;font-weight:800;color:#8dbaff;background:#253b5c;border-radius:3px;padding:3px}
+.file-item.active{background:#26324a;color:#fff}
+.editor-main{display:flex;flex-direction:column;flex:1;min-width:0}
+.editor-main .editor-wrap{min-width:0}
+body.light-mode .file-sidebar{background:#f1f4fa;border-color:#dce2ed}
+body.light-mode .file-sidebar-head{border-color:#dce2ed;color:#64718a}
+body.light-mode .file-sidebar-head button{background:#fff;border-color:#d5dce8;color:#46536a}
+body.light-mode .file-item{color:#58657b}
+body.light-mode .file-item.active{background:#e6e9f5;color:#252f45}
+@media(max-width:520px){.file-sidebar{width:105px;flex-basis:105px}.file-sidebar-head{padding:0 5px}.file-item{font-size:9px;padding:7px 4px}}

@@ -202,17 +202,3 @@ button,.secondary-button,.tool-button,.quiet-button,.icon-button{touch-action:ma
 body.light-mode #file-dialog{background:#fff;color:#20283a}
 body.light-mode #file-dialog-name{background:#fff;color:#20283a;border-color:#d5dce8}
 @media(max-width:520px){#file-dialog{padding:18px}#file-dialog .dialog-actions button{flex:1}}
-
-
-/* Documentation navigation: prevent the search field stretching beside the topic list on phones */
-@media(max-width:800px){
-  .docs-layout{display:flex;flex-direction:column;gap:18px;min-width:0}
-  .docs-nav{display:block;width:100%;min-width:0;max-width:none;overflow:visible;border:0;border-bottom:1px solid var(--line);padding:0 0 14px}
-  .docs-search-wrap{display:flex;width:100%;max-width:none;min-height:44px;margin:0 0 10px;padding:0 12px;flex:none;box-sizing:border-box}
-  #docs-topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;min-width:0;overflow:visible}
-  #docs-topic-list button{display:block;width:100%;min-width:0;min-height:40px;padding:9px 10px;white-space:normal;text-align:left;overflow-wrap:anywhere;box-sizing:border-box}
-  .doc-article{width:100%;max-width:none;min-width:0;padding:8px 0}
-}
-@media(max-width:380px){
-  #docs-topic-list{grid-template-columns:1fr}
-}

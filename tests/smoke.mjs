@@ -91,6 +91,7 @@ try {
   await page.waitForFunction(() => document.querySelector("#docs-archive-status")?.textContent.includes("Ready: indexed 1"));
   await page.locator("#docs-search").fill("unique offline archive search phrase");
   await page.locator('[data-official-doc="tutorial/offline-test.html"]').click();
+  await page.waitForFunction(() => document.querySelector("#doc-article h2")?.textContent === "Offline Python Test Reference");
   assert.equal(await page.locator("#doc-article h2").textContent(), "Offline Python Test Reference");
   assert.match(await page.locator(".official-doc-content").textContent(), /unique offline archive search phrase/);
   await page.locator("#back-to-learning-reference").click();

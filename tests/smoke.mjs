@@ -74,6 +74,13 @@ try {
   await page.locator('[data-view="playground"]').click();
   assert.equal(await page.locator("#sidebar").evaluate(el => el.classList.contains("open")), false);
 
+  // Documentation navigation and official Python 3.14 references.
+  await page.locator('[data-go="docs"]').click();
+  assert.equal(await page.locator(".docs-nav").evaluate(el => getComputedStyle(el).flexDirection), "column");
+  await page.locator('#docs-topic-list button[data-topic="functions"]').click();
+  assert.equal(await page.locator(".official-topic-link a").getAttribute("href"), "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions");
+  assert.equal(await page.locator(".docs-official-actions a").count(), 2);
+
   assert.deepEqual(pageErrors, [], "page should not emit uncaught JavaScript errors");
   console.log("Browser smoke tests passed: file management, validation, theme persistence, mobile editor, and navigation.");
 } finally {

@@ -40,3 +40,5 @@ body.light-mode .autocomplete{background:#fff;border-color:#cbd4e2;box-shadow:0 
 body.light-mode .autocomplete button{color:#26334a}
 body.light-mode .autocomplete button.active,body.light-mode .autocomplete button:hover{background:#edf0f8}
 body.light-mode .autocomplete small{color:#718097}
+
+.error-jump{display:inline-block;margin-top:12px;padding:6px 10px;border:1px solid #805f5f;border-radius:6px;background:#321f27;color:#ffb1b1;font:11px system-ui,sans-serif;cursor:pointer}.error-jump:hover{background:#4a2933}body.light-mode .error-jump{background:#fff0f0;color:#a52f3b;border-color:#e6b8bd}

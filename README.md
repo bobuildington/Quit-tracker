@@ -44,3 +44,5 @@ The interface includes responsive layouts for phones and tablets. On narrow scre
 
 
 On phones, the editor also exposes a horizontally scrollable shortcut strip for indentation, brackets, quotes, punctuation, and comments. Paired-character shortcuts place the caret between the opening and closing characters, and the editor uses a touch-friendly text size.
+
+File management uses in-app dialogs for creating, renaming, and deleting files instead of browser prompt boxes. The dialogs support keyboard dismissal, clear validation, and touch-sized controls on phones.

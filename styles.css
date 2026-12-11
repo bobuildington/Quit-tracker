@@ -221,3 +221,7 @@ body.light-mode #file-dialog-name{background:#fff;color:#20283a;border-color:#d5
 .official-topic-link a{font-weight:650}
 .docs-official-actions a:hover,.official-topic-link a:hover{text-decoration:underline}
 @media(max-width:520px){.docs-official-actions{display:grid;grid-template-columns:1fr}.docs-official-actions a{justify-content:center;min-height:42px}}
+
+.docs-official-search{display:inline-flex;align-self:flex-start;margin:0 0 8px 4px;color:var(--accent);font-size:11px;font-weight:650;text-decoration:none}
+.docs-official-search:hover{text-decoration:underline}
+.docs-official-search[hidden]{display:none}

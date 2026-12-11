@@ -79,6 +79,8 @@ try {
   await page.locator('[data-view="home"]').click();
   await page.locator('[data-go="docs"]').click();
   assert.equal(await page.locator(".docs-nav").evaluate(el => getComputedStyle(el).flexDirection), "column");
+  await page.locator("#docs-search").fill("functions");
+  assert.match(await page.locator("#docs-official-search").getAttribute("href"), /search\.html\?q=functions/);
   await page.locator('#docs-topic-list button[data-topic="functions"]').click();
   assert.equal(await page.locator(".official-topic-link a").getAttribute("href"), "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions");
   assert.equal(await page.locator(".docs-official-actions a").count(), 2);

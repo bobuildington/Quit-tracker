@@ -56,3 +56,109 @@ body.light-mode .autocomplete small{color:#718097}
 
 /* Project-aware autocomplete suggestions */
 .autocomplete button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.autocomplete button small{flex-shrink:0;max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+
+/* Mobile-first usability refinements */
+button,.secondary-button,.tool-button,.quiet-button,.icon-button{touch-action:manipulation}
+input,textarea,select{font-size:16px}
+@media(max-width:800px){
+  .sidebar{width:min(300px,86vw);padding:18px 14px}
+  .sidebar.open{transform:translateX(0)}
+  .main-column{width:100%;min-width:0}
+  .topbar{gap:8px;padding:0 12px}
+  .mobile-menu{width:40px;height:40px;flex:0 0 40px;border-radius:8px}
+  .mobile-menu:active{background:#263449}
+  main{width:100%;min-width:0}
+  .workspace-grid{display:flex;flex-direction:column;overflow:visible}
+  .editor-panel{border-right:0;border-bottom:1px solid #2b3a50}
+  .file-workspace{display:flex;flex-direction:column}
+  .file-sidebar{width:100%;flex:0 0 auto;border-right:0;border-bottom:1px solid #263448}
+  .file-sidebar-head{height:42px;flex-basis:42px;padding:0 12px}
+  .file-sidebar-head button{width:32px;height:32px;font-size:16px}
+  .file-list{flex-direction:row;align-items:center;gap:5px;padding:7px 9px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+  .file-item{flex:0 0 auto;max-width:180px;min-height:34px;padding:7px 9px;font-size:11px}
+  .editor-main{width:100%}
+  .editor-main>.panel-head{height:35px}
+  .editor-wrap{min-height:300px}
+  .editor-wrap textarea{min-height:300px;font-size:13px;line-height:1.7}
+  .code-highlight{font-size:13px;line-height:1.7}
+  .line-numbers{font-size:13px;line-height:1.7;padding-left:10px;padding-right:8px}
+  .editor-foot{gap:8px;align-items:center;font-size:9px}
+  .editor-foot>span:first-child{max-width:75%;line-height:1.4}
+  .output-panel{min-height:220px}
+  .console{min-height:155px;max-height:42vh}
+  .toolbar-actions{gap:6px}
+  .toolbar-actions button{min-height:36px}
+  .editor-toolbar{gap:8px;flex-wrap:wrap;padding:9px}
+  .file-tab{min-width:0;max-width:45%;overflow:hidden}
+  #active-filename{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .docs-layout,.lesson-layout{min-width:0}
+  .docs-nav{position:relative;top:auto;max-width:100%;flex-wrap:nowrap;scrollbar-width:thin}
+  .docs-search-wrap{flex:0 0 min(230px,65vw);margin:0 4px 8px 0}
+  #docs-topic-list{display:flex;flex-direction:row;gap:5px;overflow-x:auto}
+  .docs-nav button{flex:0 0 auto;min-height:36px}
+  .doc-article,.lesson-content{min-width:0;padding:18px 14px}
+  .lesson-list{display:flex;overflow-x:auto;gap:7px;padding-bottom:8px}
+  .lesson-list>*{flex:0 0 150px}
+  .package-manager{align-items:stretch}
+  .package-manager-controls{width:100%;min-width:0}
+  .package-manager-controls input{min-width:0}
+  .package-manager-controls button{min-height:40px}
+  .project-toolbar{gap:8px}
+  .project-toolbar input{min-width:0;flex:1 1 100%;width:100%}
+  .project-toolbar button,.project-toolbar .secondary-button{min-height:40px}
+  #save-dialog{width:calc(100% - 24px);max-width:440px;padding:20px}
+}
+@media(max-width:520px){
+  main{padding:15px 12px 30px}
+  .topbar{height:56px;padding:0 9px}
+  .breadcrumbs{gap:6px;font-size:10px;min-width:0;overflow:hidden;white-space:nowrap}
+  .breadcrumbs>span:first-child{overflow:hidden;text-overflow:ellipsis}
+  .top-actions{gap:5px}
+  .run-top{padding:8px 10px;font-size:11px;white-space:nowrap}
+  .hero{padding:23px 18px;min-height:0}
+  .hero h1{font-size:clamp(31px,9vw,37px);letter-spacing:-1.4px}
+  .hero p{font-size:13px}
+  .hero-code{font-size:11px;padding:16px;width:100%;overflow:auto}
+  .section-heading{align-items:flex-start;gap:8px}
+  .section-heading>.muted{display:none}
+  .feature-card{min-height:165px;padding:11px}
+  .feature-card p{font-size:10px}
+  .topic-card{padding:11px}
+  .page-heading{margin:5px 0 18px}
+  .page-heading h1{font-size:25px}
+  .page-heading p{font-size:12px}
+  .runtime-pill{font-size:10px}
+  .editor-toolbar{border-radius:9px 9px 0 0}
+  .file-tab{max-width:38%;font-size:10px}
+  .toolbar-actions{margin-left:auto}
+  .toolbar-actions .tool-button{padding:6px 8px;font-size:10px}
+  .toolbar-actions .compact{padding:7px 10px}
+  .workspace-grid{border-radius:0 0 9px 9px}
+  .editor-wrap,.editor-wrap textarea{min-height:280px}
+  .editor-foot{padding:7px 8px}
+  .editor-foot>span:first-child{font-size:8px}
+  .editor-foot>span:last-child{font-size:8px;white-space:nowrap}
+  .output-panel{min-height:205px}
+  .console{font-size:11px;padding:12px}
+  .below-editor{gap:10px}
+  .example-buttons{display:flex;gap:6px;max-width:100%;overflow-x:auto;padding-bottom:5px}
+  .example-buttons button{flex:0 0 auto;min-height:36px}
+  .package-manager{padding:12px}
+  .package-manager-controls{gap:6px}
+  .package-manager-controls input{font-size:16px}
+  .package-status{font-size:10px;line-height:1.45}
+  .docs-nav{margin:0 -2px}
+  .docs-search-wrap{flex-basis:58vw}
+  .doc-article h1,.lesson-content h1{font-size:23px}
+  .lesson-list>*{flex-basis:138px}
+  .dialog-actions{gap:8px}
+  .dialog-actions button{flex:1;min-height:42px}
+  footer{font-size:10px}
+}
+@media(max-width:360px){
+  .feature-grid,.topic-grid{grid-template-columns:1fr}
+  .feature-card{min-height:0}
+  .toolbar-actions .tool-button{padding:6px}
+  .editor-foot>span:first-child{max-width:68%}
+}

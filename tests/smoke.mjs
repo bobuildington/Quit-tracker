@@ -37,6 +37,7 @@ try {
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
   await page.goto("http://127.0.0.1:4173", { waitUntil: "networkidle" });
+  await page.locator('[data-go="playground"]').click();
 
   // File creation, validation, rename, and deletion.
   await page.locator("#new-file").click();

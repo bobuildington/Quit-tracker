@@ -30,3 +30,13 @@ body.light-mode .file-sidebar-head button{background:#fff;border-color:#d5dce8;c
 body.light-mode .file-item{color:#58657b}
 body.light-mode .file-item.active{background:#e6e9f5;color:#252f45}
 @media(max-width:520px){.file-sidebar{width:105px;flex-basis:105px}.file-sidebar-head{padding:0 5px}.file-item{font-size:9px;padding:7px 4px}}
+
+.autocomplete{position:absolute;z-index:5;right:12px;top:10px;width:min(230px,65%);max-height:210px;overflow:auto;padding:5px;background:#182438;border:1px solid #455875;border-radius:8px;box-shadow:0 12px 32px #0008}
+.autocomplete[hidden]{display:none}
+.autocomplete button{display:flex;width:100%;justify-content:space-between;gap:8px;padding:7px 8px;border:0;border-radius:5px;background:transparent;color:#d9e3f1;text-align:left;font:11px ui-monospace,monospace;cursor:pointer}
+.autocomplete button.active,.autocomplete button:hover{background:#34415d}
+.autocomplete small{color:#8d9bb0;font:9px system-ui,sans-serif}
+body.light-mode .autocomplete{background:#fff;border-color:#cbd4e2;box-shadow:0 12px 32px #29365324}
+body.light-mode .autocomplete button{color:#26334a}
+body.light-mode .autocomplete button.active,body.light-mode .autocomplete button:hover{background:#edf0f8}
+body.light-mode .autocomplete small{color:#718097}

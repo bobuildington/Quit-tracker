@@ -4,7 +4,8 @@ A static, mobile-friendly Python learning workspace for GitHub Pages.
 
 ## Features
 
-- Searchable Python documentation with explanations and runnable examples.
+- Searchable learning reference with runnable examples and direct topic links to the official Python 3.14 documentation.
+- Direct access to the official Python 3.14 HTML documentation archive (ZIP) without copying the full archive into the repository.
 - Browser-based Python execution powered by Pyodide (WebAssembly), with syntax highlighting, keyword and built-in autocomplete, traceback navigation to the originating project file and line, indentation, bracket pairing, and keyboard shortcuts.
 - In-browser package installer for compatible PyPI packages using micropip; installed packages last for the current browser session.
 - Project-aware autocomplete that scans project files for functions, classes, variables, imports, aliases, and local modules.
@@ -25,7 +26,7 @@ The app is plain HTML, CSS, and JavaScript, so no build step is required.
 
 ## Python runtime
 
-The first execution loads Pyodide 0.27.7 from jsDelivr. The runtime runs Python in the browser through WebAssembly. Internet access is needed for the initial runtime download. Afterward, the service worker caches the app shell; the Python runtime itself is not currently cached for offline-first execution.
+The first execution loads Pyodide 314.0.8 from jsDelivr. This is the Python 3.14-compatible Pyodide line and runs Python in the browser through WebAssembly. The app displays the interpreter's actual `sys.version` when it starts. Pyodide 314.0.0 was initially built on CPython 3.14.2; Pyodide does not promise an exact match with every CPython maintenance patch, so this browser runtime should be treated as Python 3.14-compatible, not guaranteed to be exactly CPython 3.14.10. Internet access is needed for the initial runtime download. Afterward, the service worker caches the app shell; the Python runtime itself is not currently cached for offline-first execution.
 
 Most pure-Python packages can work. Packages that require native operating-system services, unsupported binary extensions, or unrestricted networking may not work in a browser runtime.
 
@@ -46,3 +47,8 @@ The interface includes responsive layouts for phones and tablets. On narrow scre
 On phones, the editor also exposes a horizontally scrollable shortcut strip for indentation, brackets, quotes, punctuation, and comments. Paired-character shortcuts place the caret between the opening and closing characters, and the editor uses a touch-friendly text size.
 
 File management uses in-app dialogs for creating, renaming, and deleting files instead of browser prompt boxes. The dialogs support keyboard dismissal, clear validation, and touch-sized controls on phones.
+
+
+## Official Python documentation
+
+The Documentation page links each learning topic to its corresponding page on [docs.python.org/3.14](https://docs.python.org/3.14/). It also links directly to the upstream HTML ZIP archive. The archive is intentionally not committed into this repository: the complete reference is maintained by the Python Software Foundation and can be downloaded separately when an offline copy is needed.

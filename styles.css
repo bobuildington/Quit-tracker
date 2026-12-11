@@ -211,3 +211,13 @@ body.light-mode #file-dialog-name{background:#fff;color:#20283a;border-color:#d5
   #docs-topic-list{display:flex;flex:0 0 auto;flex-direction:row;gap:6px;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:0 0 5px}
   #docs-topic-list button{flex:0 0 auto;width:auto;min-height:40px;white-space:nowrap}
 }
+
+
+/* Official Python documentation links */
+.docs-official-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.docs-official-actions a,.official-topic-link a{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none}
+.docs-official-actions a{min-height:38px;padding:8px 12px;font-size:11px}
+.official-topic-link{margin:10px 0 18px!important;font-size:12px!important}
+.official-topic-link a{font-weight:650}
+.docs-official-actions a:hover,.official-topic-link a:hover{text-decoration:underline}
+@media(max-width:520px){.docs-official-actions{display:grid;grid-template-columns:1fr}.docs-official-actions a{justify-content:center;min-height:42px}}

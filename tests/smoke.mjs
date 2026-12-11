@@ -99,7 +99,9 @@ try {
   assert.equal(await page.locator(".official-topic-link a").getAttribute("href"), "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions");
   assert.equal(await page.locator(".docs-official-actions a").count(), 2);
   assert.equal(await page.locator("#download-official-docs").getAttribute("href"), "https://docs.python.org/3.14/archives/python-3.14-docs-html.zip");
+  await page.locator('[data-view="lessons"]').click();
   assert.equal(await page.locator("#lesson-list .lesson-choice").count(), 11);
+  await page.locator('[data-view="docs"]').click();
 
   // Load and search an official-docs ZIP through a deterministic JSZip fixture.
   await page.locator("#docs-archive-file").setInputFiles({ name: "python-3.14-docs-html.zip", mimeType: "application/zip", buffer: Buffer.from("test archive") });

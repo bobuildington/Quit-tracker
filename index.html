@@ -59,6 +59,11 @@ print("Squares:", squares)</textarea><div id="autocomplete" class="autocomplete"
     <div class="output-panel"><div class="panel-head"><span>OUTPUT</span><div class="output-actions"><span id="run-time" class="muted">Ready</span><button class="icon-button" id="clear-output" title="Clear output">×</button></div></div><div class="console" id="console"><div class="console-welcome"><span class="console-symbol">›_</span><b>Ready when you are.</b><p>Press Run to execute your Python code. The first run downloads the Python runtime and may take a moment.</p></div></div><div class="console-foot"><span id="execution-state"><i class="status-dot"></i> Idle</span><button class="text-button" id="copy-output">Copy output</button></div></div>
   </div>
   <div class="below-editor"><div><b>Need a starting point?</b><span>Load an example into the editor.</span></div><div class="example-buttons"><button data-example="basics">Basics</button><button data-example="loops">Loops</button><button data-example="functions">Functions</button><button data-example="classes">Classes</button><button data-example="files">Files</button></div></div>
+  <div class="package-manager">
+    <div class="package-manager-copy"><b>Python packages</b><span>Install compatible packages from PyPI into this browser session.</span></div>
+    <div class="package-manager-controls"><input id="package-name" type="text" placeholder="Package name (e.g. requests)" aria-label="Python package name" maxlength="100"><button class="tool-button" id="install-package">＋ Install</button></div>
+    <p id="package-status" class="package-status" role="status" aria-live="polite">Packages are installed for this session and may need reinstalling after a page reload.</p>
+  </div>
   <p class="runtime-note">Powered by <b>Pyodide</b>. Most pure-Python packages work; packages requiring native system services or unsupported browser capabilities may not.</p>
 </section>
 <section class="view" id="view-docs">

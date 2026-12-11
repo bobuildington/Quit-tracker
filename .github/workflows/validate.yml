@@ -19,6 +19,11 @@ jobs:
           node-version: 20
       - name: Check application JavaScript syntax
         run: node --check app.js
+      - name: Install browser test dependency
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
       - name: Check HTML and mobile layout invariants
         run: |
           node <<'NODE'
@@ -51,3 +56,5 @@ jobs:
           }
           console.log("HTML IDs, mobile layout, file dialogs, and cached app assets are valid.");
           NODE
+      - name: Run browser smoke tests
+        run: node tests/smoke.mjs

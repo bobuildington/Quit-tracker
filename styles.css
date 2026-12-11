@@ -169,3 +169,18 @@ button,.secondary-button,.tool-button,.quiet-button,.icon-button{touch-action:ma
 @media(max-width:520px){
   .editor-toolbar{top:56px}
 }
+
+/* On-screen keyboard accessory for phone-based Python editing */
+.mobile-editor-tools{display:none}
+@media(max-width:800px){
+  .mobile-editor-tools{display:flex;gap:6px;align-items:center;padding:7px 9px;background:#111c2b;border-bottom:1px solid #263448;overflow-x:auto;scrollbar-width:none}
+  .mobile-editor-tools::-webkit-scrollbar{display:none}
+  .mobile-editor-tools button{flex:0 0 auto;min-width:37px;min-height:36px;padding:5px 9px;border:1px solid #354761;border-radius:6px;background:#1a2940;color:#dce8f8;font:12px ui-monospace,monospace;touch-action:manipulation}
+  .mobile-editor-tools button:active{background:#344b70;border-color:#6e8ebc}
+  .editor-wrap textarea{font-size:16px;line-height:1.65}
+  .code-highlight{font-size:16px;line-height:1.65}
+  .line-numbers{font-size:16px;line-height:1.65}
+}
+@media(max-width:520px){
+  .mobile-editor-tools{position:sticky;top:96px;z-index:6}
+}

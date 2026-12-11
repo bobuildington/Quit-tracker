@@ -99,11 +99,15 @@ try {
   assert.equal(await page.locator(".official-topic-link a").getAttribute("href"), "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions");
   assert.equal(await page.locator(".docs-official-actions a").count(), 2);
   assert.equal(await page.locator("#download-official-docs").getAttribute("href"), "https://docs.python.org/3.14/archives/python-3.14-docs-html.zip");
-  await page.locator('[data-view="lessons"]').click();
+  // The lesson entry point is the overview feature card, not a sidebar nav item.
+  await page.reload({ waitUntil: "networkidle" });
+  await page.locator('#view-home [data-go="lessons"]').click();
+  assert.equal(await page.locator("#view-lessons").evaluate(el => el.classList.contains("active")), true);
   assert.equal(await page.locator("#lesson-list .lesson-choice").count(), 11);
-  await page.locator('[data-view="docs"]').click();
 
-  // Load and search an official-docs ZIP through a deterministic JSZip fixture.
+  // Return to documentation and load a deterministic offline ZIP fixture.
+  await page.reload({ waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Explore documentation" }).click();
   await page.locator("#docs-archive-file").setInputFiles({ name: "python-3.14-docs-html.zip", mimeType: "application/zip", buffer: Buffer.from("test archive") });
   await page.waitForFunction(() => document.querySelector("#docs-archive-status")?.textContent.includes("Ready: indexed 1"));
   await page.locator("#docs-search").fill("unique offline archive search phrase");

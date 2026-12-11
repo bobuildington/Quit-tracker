@@ -5,7 +5,7 @@ A static, mobile-friendly Python learning workspace for GitHub Pages.
 ## Features
 
 - Searchable Python documentation with explanations and runnable examples.
-- Browser-based Python execution powered by Pyodide (WebAssembly), with syntax highlighting, indentation, bracket pairing, and keyboard shortcuts.
+- Browser-based Python execution powered by Pyodide (WebAssembly), with syntax highlighting, keyword and built-in autocomplete, indentation, bracket pairing, and keyboard shortcuts.
 - Runnable examples and guided beginner lessons.
 - Multi-file Python projects with create, rename, delete, and file switching; project modules can be imported by other project files.
 - Local project storage, project import/export, and JSON backups.

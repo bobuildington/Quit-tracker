@@ -6,6 +6,7 @@ A static, mobile-friendly Python learning workspace for GitHub Pages.
 
 - Searchable Python documentation with explanations and runnable examples.
 - Browser-based Python execution powered by Pyodide (WebAssembly), with syntax highlighting, keyword and built-in autocomplete, traceback navigation to the originating project file and line, indentation, bracket pairing, and keyboard shortcuts.
+- In-browser package installer for compatible PyPI packages using micropip; installed packages last for the current browser session.
 - Runnable examples and guided beginner lessons.
 - Multi-file Python projects with create, rename, delete, and file switching; project modules can be imported by other project files, with stale module files cleared before each run.
 - Local project storage, project import/export, and JSON backups.

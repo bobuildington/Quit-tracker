@@ -109,7 +109,7 @@ try {
   await page.reload({ waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Explore documentation" }).click();
   await page.locator("#docs-archive-file").setInputFiles({ name: "python-3.14-docs-html.zip", mimeType: "application/zip", buffer: Buffer.from("test archive") });
-  await page.waitForFunction(() => document.querySelector("#docs-archive-status")?.textContent.includes("Ready: indexed 1"));
+  await page.waitForFunction(() => document.querySelector("#docs-archive-status")?.textContent.includes("indexed and saved in this browser"));
   await page.locator("#docs-search").fill("unique offline archive search phrase");
   await page.locator('[data-official-doc="tutorial/offline-test.html"]').click();
   await page.waitForFunction(() => document.querySelector("#doc-article h2")?.textContent === "Offline Python Test Reference");

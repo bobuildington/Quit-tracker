@@ -34,7 +34,20 @@ try {
   await new Promise(resolve => server.listen(4173, "127.0.0.1", resolve));
   browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  await page.addInitScript(() => { window.JSZip = { loadAsync: async () => ({ files: { "python-3.14-docs-html/tutorial/offline-test.html": { dir: false, name: "python-3.14-docs-html/tutorial/offline-test.html", async: async () => "<html><head><title>Offline Python Test Reference</title></head><body><main><h1>Offline Python Test Reference</h1><p>unique offline archive search phrase for Python documentation.</p><pre><code>print('offline docs')</code></pre></main></body></html>" } } }) }; });
+  await page.addInitScript(() => {
+    window.JSZip = {
+      loadAsync: async () => {
+        const files = {
+          "python-3.14-docs-html/tutorial/offline-test.html": {
+            dir: false,
+            name: "python-3.14-docs-html/tutorial/offline-test.html",
+            async: async () => "<html><head><title>Offline Python Test Reference</title></head><body><main><h1>Offline Python Test Reference</h1><p>unique offline archive search phrase for Python documentation.</p><pre><code>print('offline docs')</code></pre></main></body></html>"
+          }
+        };
+        return { files, file: path => files[path] };
+      }
+    };
+  });
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
   await page.goto("http://127.0.0.1:4173", { waitUntil: "networkidle" });

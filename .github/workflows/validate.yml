@@ -39,5 +39,15 @@ jobs:
           for (const asset of ["./index.html", "./styles.css", "./app.js"]) {
             if (!sw.includes(asset)) throw new Error("Service worker cache is missing " + asset);
           }
-          console.log("HTML IDs, mobile layout rules, and cached app assets are valid.");
+          for (const id of ["file-dialog", "file-dialog-form", "file-dialog-name", "file-dialog-submit", "file-dialog-cancel"]) {
+            if (!html.includes(`id="${id}"`)) throw new Error("Missing file dialog element: " + id);
+          }
+          if (!/\.mobile-editor-tools[\s\S]*?min-height:36px/.test(css)) throw new Error("Mobile editor shortcuts need touch-sized controls.");
+          if (!/\#file-dialog[\s\S]*?width:min\(420px,calc\(100% - 28px\)\)/.test(css)) throw new Error("Responsive file dialog styling is missing.");
+          const app = fs.readFileSync("app.js", "utf8");
+          if (/\b(?:prompt|confirm)\s*\(/.test(app)) throw new Error("Native browser prompt/confirm dialogs should not be used.");
+          for (const fn of ["openFileDialog", "submitFileDialog", "renderFileList"]) {
+            if (!app.includes("function " + fn + "(")) throw new Error("Missing file manager function: " + fn);
+          }
+          console.log("HTML IDs, mobile layout, file dialogs, and cached app assets are valid.");
           NODE

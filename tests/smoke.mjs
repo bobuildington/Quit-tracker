@@ -108,6 +108,8 @@ try {
   // Return to documentation and load a deterministic offline ZIP fixture.
   await page.reload({ waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Explore documentation" }).click();
+  await page.locator('#docs-topic-list button[data-topic="functions"]').click();
+  assert.equal(await page.locator("#doc-article h2").textContent(), "Functions");
   await page.locator("#docs-archive-file").setInputFiles({ name: "python-3.14-docs-html.zip", mimeType: "application/zip", buffer: Buffer.from("test archive") });
   await page.waitForFunction(() => document.querySelector("#docs-archive-status")?.textContent.includes("indexed and saved in this browser"));
   await page.locator("#docs-search").fill("unique offline archive search phrase");

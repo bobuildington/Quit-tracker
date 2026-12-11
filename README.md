@@ -1,39 +1,35 @@
-# Quit Tracker
+# Python Studio
 
-A private, customizable quit tracker for GitHub Pages.
+A static, mobile-friendly Python learning workspace for GitHub Pages.
 
-No account. No server. No sync. All data stays in the browser on the device that opens it.
+## Features
 
-## What it does
+- Searchable-style topic navigation and a growing Python language reference.
+- Browser-based Python execution powered by Pyodide (WebAssembly).
+- Runnable examples and guided beginner lessons.
+- Local project storage, project import/export, and JSON backups.
+- Responsive layout and installable PWA shell.
+- No backend, account, or server required.
 
-- Track anything you want to quit, not just one habit. Add as many trackers as you like.
-- Every tracker is customizable: name, icon, color, unit name, cost per unit, usual amount per day, quit date and time, goal in days, and notes.
-- Templates to start from (cigarettes, weed, vaping, alcohol, soda, coffee, snacks, or a blank custom tracker), and every template field can be edited.
-- Live streak timer, money saved, and units avoided.
-- Milestones at 1, 3, 7, 14, 21, 30, 60, 90, 180, 365, 500, 730, and 1000 days, plus an optional personal goal per tracker.
-- Log cravings with one tap, and log slips without automatically erasing your streak. You can choose to reset the start date when you log a slip, or keep the timer running.
+## Publish with GitHub Pages
 
-## Customize the app itself
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment**, select **Deploy from a branch**.
+3. Select branch **main** and folder **/(root)**, then save.
+4. Wait for the Pages deployment, then open the published URL shown on that settings page.
 
-Open **Customize app** in the header to change:
+The app is plain HTML, CSS, and JavaScript, so no build step is required.
 
-- App title
-- Light or dark theme
-- Accent color
-- Currency symbol
-- Whether money, units, milestones, and craving logging are shown
+## Python runtime
 
-You can also export a JSON backup, import a backup, or erase everything from that same panel.
+The first execution loads Pyodide 0.27.7 from jsDelivr. The runtime runs Python in the browser through WebAssembly. Internet access is needed for the initial runtime download. Afterward, the service worker caches the app shell; the Python runtime itself is not currently cached for offline-first execution.
 
-## Use it
+Most pure-Python packages can work. Packages that require native operating-system services, unsupported binary extensions, or unrestricted networking may not work in a browser runtime.
 
-1. Push this repo to GitHub (it is a single `index.html` file, plus this README).
-2. In the repo on GitHub, go to **Settings > Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
-4. Wait a minute or two, then open `https://<your-username>.github.io/Quit-tracker/`
+## Storage and privacy
 
-If the Pages branch dropdown is empty, the repo has no commits yet. Push `index.html` first, then the branch will appear.
+Projects are stored in this browser's localStorage. They are not synced between devices. Use **My projects → Export all** to create a portable JSON backup. Import that backup on another device to restore your projects.
 
-## Privacy
+## Development
 
-Because there is no backend, there is nothing to sign into and nothing is sent anywhere. Backups are files you download yourself. If you switch devices, export on the old device and import on the new one.
+Edit `index.html`, `styles.css`, and `app.js` directly. No Node.js or bundler is required.

@@ -162,3 +162,10 @@ button,.secondary-button,.tool-button,.quiet-button,.icon-button{touch-action:ma
   .toolbar-actions .tool-button{padding:6px}
   .editor-foot>span:first-child{max-width:68%}
 }
+
+@media(max-width:800px){
+  .editor-toolbar{position:sticky;top:64px;z-index:7;box-shadow:0 8px 18px #05081224}
+}
+@media(max-width:520px){
+  .editor-toolbar{top:56px}
+}

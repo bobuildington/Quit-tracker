@@ -60,8 +60,8 @@ body.light-mode .autocomplete small{color:#718097}
 
 /* Mobile-first usability refinements */
 button,.secondary-button,.tool-button,.quiet-button,.icon-button{touch-action:manipulation}
-input,textarea,select{font-size:16px}
 @media(max-width:800px){
+  input,textarea,select{font-size:16px}
   .sidebar{width:min(300px,86vw);padding:18px 14px}
   .sidebar.open{transform:translateX(0)}
   .main-column{width:100%;min-width:0}

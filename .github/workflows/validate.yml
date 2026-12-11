@@ -53,6 +53,8 @@ jobs:
           if (!app.includes("v314.0.8")) throw new Error("Browser runtime must use the Python 3.14 Pyodide release.");
           if (!app.includes("docs.python.org/3.14/")) throw new Error("Topic links must point to official Python 3.14 documentation.");
           if (!html.includes("python-3.14-docs-html.zip")) throw new Error("Official HTML documentation archive link is missing.");
+          for (const feature of ["indexOfficialDocs", "searchOfficialDocs", "renderOfficialDoc", "saveDocsArchive"]) if (!app.includes("function " + feature + "(") && !app.includes("async function " + feature + "(")) throw new Error("Missing offline documentation feature: " + feature);
+          for (const id of ["docs-archive-file", "load-saved-docs", "official-doc-results"]) if (!html.includes(`id="${id}"`)) throw new Error("Missing offline documentation control: " + id);
           if (/\b(?:prompt|confirm)\s*\(/.test(app)) throw new Error("Native browser prompt/confirm dialogs should not be used.");
           for (const fn of ["openFileDialog", "submitFileDialog", "renderFileList"]) {
             if (!app.includes("function " + fn + "(")) throw new Error("Missing file manager function: " + fn);

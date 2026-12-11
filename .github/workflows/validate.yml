@@ -1,0 +1,43 @@
+name: Validate Python Studio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check application JavaScript syntax
+        run: node --check app.js
+      - name: Check HTML and mobile layout invariants
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const html = fs.readFileSync("index.html", "utf8");
+          const css = fs.readFileSync("styles.css", "utf8");
+          const sw = fs.readFileSync("sw.js", "utf8");
+          const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
+          const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+          if (duplicates.length) throw new Error("Duplicate HTML IDs: " + [...new Set(duplicates)].join(", "));
+          for (const [label, pattern] of [
+            ["mobile file browser stacks above editor", /@media\\(max-width:800px\\)[\\s\\S]*?\\.file-workspace\\{display:flex;flex-direction:column/],
+            ["mobile file list scrolls horizontally", /\\.file-list\\{flex-direction:row/],
+            ["mobile editor and output stack vertically", /\\.workspace-grid\\{display:flex;flex-direction:column/]
+          ]) {
+            if (!pattern.test(css)) throw new Error("Missing layout rule: " + label);
+          }
+          for (const asset of ["./index.html", "./styles.css", "./app.js"]) {
+            if (!sw.includes(asset)) throw new Error("Service worker cache is missing " + asset);
+          }
+          console.log("HTML IDs, mobile layout rules, and cached app assets are valid.");
+          NODE

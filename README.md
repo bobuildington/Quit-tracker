@@ -4,11 +4,11 @@ A static, mobile-friendly Python learning workspace for GitHub Pages.
 
 ## Features
 
-- Searchable-style topic navigation and a growing Python language reference.
-- Browser-based Python execution powered by Pyodide (WebAssembly).
+- Searchable Python documentation with explanations and runnable examples.
+- Browser-based Python execution powered by Pyodide (WebAssembly), with syntax highlighting, indentation, bracket pairing, and keyboard shortcuts.
 - Runnable examples and guided beginner lessons.
 - Local project storage, project import/export, and JSON backups.
-- Responsive layout and installable PWA shell.
+- Responsive layout, persistent light/dark themes, and installable PWA shell.
 - No backend, account, or server required.
 
 ## Publish with GitHub Pages

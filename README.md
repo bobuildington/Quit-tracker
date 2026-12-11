@@ -57,3 +57,6 @@ The Documentation page links each learning topic to its corresponding page on [d
 ### Loading the full official documentation offline
 
 On the Documentation page, choose **Load official HTML ZIP** and select the HTML archive downloaded from the Python 3.14 documentation site. Python Studio reads the archive in your browser, indexes its HTML pages for full-reference search, and lets you open matching pages inside the app. The ZIP is saved in this browser using IndexedDB so you can load it again later; it is not uploaded to a server or committed to the repository. The first import needs a connection to load the ZIP reader library. The archive and ZIP reader are saved locally in IndexedDB, so you can reload and use the reference offline after the first successful import. The browser may need several seconds and additional memory to index the archive, especially on a phone.
+
+
+The Documentation page now includes a direct **Download official Python 3.14 ZIP** link. Download the archive from the official Python site, then choose the downloaded ZIP in Python Studio. The archive is roughly 13 MB and remains in browser storage. Python Studio also includes additional guided lessons on dictionaries, exceptions, comprehensions, files, standard-library modules, and classes.

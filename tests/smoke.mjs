@@ -94,6 +94,7 @@ try {
   assert.equal(await page.locator("#doc-article h2").textContent(), "Offline Python Test Reference");
   assert.match(await page.locator(".official-doc-content").textContent(), /unique offline archive search phrase/);
   await page.locator("#back-to-learning-reference").click();
+  assert.equal(await page.locator("#doc-article h2").textContent(), "Python basics");
 
   assert.deepEqual(pageErrors, [], "page should not emit uncaught JavaScript errors");
   console.log("Browser smoke tests passed: file management, validation, theme persistence, mobile editor, and navigation.");

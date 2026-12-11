@@ -77,7 +77,7 @@ try {
   // Documentation navigation and official Python 3.14 references.
   await page.locator("#mobile-menu").click();
   await page.locator('[data-view="home"]').click();
-  await page.locator('[data-go="docs"]').click();
+  await page.getByRole("button", { name: "Explore documentation" }).click();
   assert.equal(await page.locator(".docs-nav").evaluate(el => getComputedStyle(el).flexDirection), "column");
   await page.locator("#docs-search").fill("functions");
   assert.match(await page.locator("#docs-official-search").getAttribute("href"), /search\.html\?q=functions/);

@@ -1,0 +1,81 @@
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { chromium } from "playwright";
+
+const root = process.cwd();
+const mime = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".webmanifest": "application/manifest+json"
+};
+const server = createServer(async (req, res) => {
+  try {
+    const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+    const relative = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
+    const file = path.resolve(root, relative);
+    if (!file.startsWith(root + path.sep) && file !== path.join(root, "index.html")) {
+      res.writeHead(403).end("Forbidden");
+      return;
+    }
+    const body = await readFile(file);
+    res.writeHead(200, { "content-type": mime[path.extname(file)] || "application/octet-stream" });
+    res.end(body);
+  } catch {
+    res.writeHead(404).end("Not found");
+  }
+});
+
+let browser;
+try {
+  await new Promise(resolve => server.listen(4173, "127.0.0.1", resolve));
+  browser = await chromium.launch({ headless: true });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  await page.goto("http://127.0.0.1:4173", { waitUntil: "networkidle" });
+
+  // File creation, validation, rename, and deletion.
+  await page.locator("#new-file").click();
+  await page.locator("#file-dialog-name").fill("not valid.py");
+  await page.locator("#file-dialog-submit").click();
+  assert.equal(await page.locator("#file-dialog").evaluate(el => el.open), true, "invalid filename should keep the dialog open");
+  await page.locator("#file-dialog-name").fill("helpers.py");
+  await page.locator("#file-dialog-submit").click();
+  assert.equal(await page.locator('.file-item[data-file="helpers.py"]').count(), 1, "new file should appear in the file list");
+
+  await page.locator("#rename-file").click();
+  await page.locator("#file-dialog-name").fill("utilities.py");
+  await page.locator("#file-dialog-submit").click();
+  assert.equal(await page.locator('.file-item[data-file="utilities.py"]').count(), 1, "renamed file should appear");
+
+  await page.locator("#new-file").click();
+  await page.locator("#file-dialog-name").fill("temporary.py");
+  await page.locator("#file-dialog-submit").click();
+  await page.locator("#delete-file").click();
+  await page.locator("#file-dialog-submit").click();
+  assert.equal(await page.locator('.file-item[data-file="temporary.py"]').count(), 0, "deleted file should disappear");
+  assert.equal(await page.locator('.file-item[data-file="main.py"]').count(), 1, "the original file should remain");
+
+  // Theme preference and responsive phone editor layout.
+  await page.locator("#theme-toggle").click();
+  assert.equal(await page.locator("body").evaluate(el => el.classList.contains("light-mode")), true);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload({ waitUntil: "networkidle" });
+  assert.equal(await page.locator(".file-workspace").evaluate(el => getComputedStyle(el).flexDirection), "column");
+  assert.equal(await page.locator(".mobile-editor-tools").evaluate(el => getComputedStyle(el).display), "flex");
+  assert.equal(await page.locator("#code-editor").evaluate(el => getComputedStyle(el).fontSize), "16px");
+  await page.locator("#mobile-menu").click();
+  assert.equal(await page.locator("#sidebar").evaluate(el => el.classList.contains("open")), true);
+  await page.locator('[data-view="playground"]').click();
+  assert.equal(await page.locator("#sidebar").evaluate(el => el.classList.contains("open")), false);
+
+  assert.deepEqual(pageErrors, [], "page should not emit uncaught JavaScript errors");
+  console.log("Browser smoke tests passed: file management, validation, theme persistence, mobile editor, and navigation.");
+} finally {
+  if (browser) await browser.close();
+  await new Promise(resolve => server.close(resolve));
+}

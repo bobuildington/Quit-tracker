@@ -36,3 +36,8 @@ Projects are stored in this browser's localStorage. They are not synced between 
 ## Development
 
 Edit `index.html`, `styles.css`, and `app.js` directly. No Node.js or bundler is required.
+
+
+## Mobile layout
+
+The interface includes responsive layouts for phones and tablets. On narrow screens, the Python file list becomes a horizontally scrollable strip above the editor, the editor and output stack vertically, tool controls retain touch-friendly targets, and the navigation drawer closes after a view is selected or the user taps outside it. Text inputs use mobile-friendly sizing to avoid automatic browser zoom while editing.

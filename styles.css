@@ -53,3 +53,6 @@ body.light-mode .autocomplete small{color:#718097}
 .package-manager-controls button:disabled{opacity:.55;cursor:wait}
 .package-status{flex-basis:100%;margin:0;color:var(--muted);font-size:10px;overflow-wrap:anywhere}
 .package-status.error{color:#d66b76}
+
+/* Project-aware autocomplete suggestions */
+.autocomplete button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.autocomplete button small{flex-shrink:0;max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -75,6 +75,8 @@ try {
   assert.equal(await page.locator("#sidebar").evaluate(el => el.classList.contains("open")), false);
 
   // Documentation navigation and official Python 3.14 references.
+  await page.locator("#mobile-menu").click();
+  await page.locator('[data-view="home"]').click();
   await page.locator('[data-go="docs"]').click();
   assert.equal(await page.locator(".docs-nav").evaluate(el => getComputedStyle(el).flexDirection), "column");
   await page.locator('#docs-topic-list button[data-topic="functions"]').click();

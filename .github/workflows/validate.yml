@@ -50,6 +50,9 @@ jobs:
           if (!/\.mobile-editor-tools[\s\S]*?min-height:36px/.test(css)) throw new Error("Mobile editor shortcuts need touch-sized controls.");
           if (!/\#file-dialog[\s\S]*?width:min\(420px,calc\(100% - 28px\)\)/.test(css)) throw new Error("Responsive file dialog styling is missing.");
           const app = fs.readFileSync("app.js", "utf8");
+          if (!app.includes("v314.0.8")) throw new Error("Browser runtime must use the Python 3.14 Pyodide release.");
+          if (!app.includes("docs.python.org/3.14/")) throw new Error("Topic links must point to official Python 3.14 documentation.");
+          if (!html.includes("python-3.14-docs-html.zip")) throw new Error("Official HTML documentation archive link is missing.");
           if (/\b(?:prompt|confirm)\s*\(/.test(app)) throw new Error("Native browser prompt/confirm dialogs should not be used.");
           for (const fn of ["openFileDialog", "submitFileDialog", "renderFileList"]) {
             if (!app.includes("function " + fn + "(")) throw new Error("Missing file manager function: " + fn);

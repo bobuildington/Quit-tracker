@@ -105,3 +105,9 @@
   .doc-nav-group summary{min-height:43px;font-size:13px}
   .doc-nav-link,.doc-nav-home{min-height:42px;font-size:12px;padding:10px}
 }
+
+.docs-code-block{position:relative;max-width:100%;margin:14px 0}
+.docs-code-block>pre{padding-top:38px!important}
+.docs-copy-button{position:absolute;top:6px;right:7px;z-index:2;min-height:28px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--muted);font-size:10px;font-weight:650}
+.docs-copy-button:hover{color:var(--text);border-color:var(--accent)}
+@media(max-width:700px){.docs-copy-button{min-height:34px;padding:6px 11px;font-size:11px;top:5px;right:5px}.docs-code-block>pre{padding-top:43px!important}}

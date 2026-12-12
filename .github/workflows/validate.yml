@@ -1,4 +1,4 @@
-name: Validate Python Studio
+name: Validate Python Documentation Site
 
 on:
   push:
@@ -11,57 +11,37 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Check application JavaScript syntax
         run: node --check app.js
-      - name: Test documentation text extraction
+      - name: Test documentation extraction and sanitization
         run: python tests/test_docs_index.py
+      - name: Check documentation-only site invariants
+        run: |
+          node <<'NODE'
+          const fs=require("node:fs");
+          const html=fs.readFileSync("index.html","utf8");
+          const app=fs.readFileSync("app.js","utf8");
+          const css=fs.readFileSync("styles.css","utf8");
+          const sw=fs.readFileSync("sw.js","utf8");
+          const ids=[...html.matchAll(/\\bid="([^"]+)"/g)].map(m=>m[1]);
+          if(ids.length!==new Set(ids).size)throw Error("Duplicate HTML IDs");
+          for(const forbidden of ["view-playground","view-projects","view-lessons","code-editor","project-grid","lesson-list","run-code"])if(html.includes(forbidden))throw Error("Workspace UI remains: "+forbidden);
+          for(const forbidden of ["Pyodide","ensureRuntime","runCode","renderProjects","renderLesson"])if(app.includes(forbidden))throw Error("Workspace runtime remains: "+forbidden);
+          for(const required of ["loadBundledDocsIndex","searchOfficialDocs","renderOfficialDoc"])if(!app.includes("function "+required+"(")&&!app.includes("async function "+required+"("))throw Error("Missing documentation function: "+required);
+          if(!app.includes("./docs/indexes/python-3.14.json.gz")||!app.includes("DecompressionStream"))throw Error("Local compressed docs bundle not configured");
+          if(app.includes("docs.python.org/3.14/"))throw Error("Reader must not navigate to external docs");
+          for(const id of ["docs-search","docs-topic-list","docs-archive-status","official-doc-results","doc-article"])if(!html.includes('id="'+id+'"'))throw Error("Missing documentation UI: "+id);
+          if(!/\.docs-layout\{[\\s\\S]*?grid-template-columns/.test(css)||!sw.includes("./app.js"))throw Error("Reader layout or app shell cache missing");
+          console.log("Documentation-only structure, local bundle integration, and app shell cache verified.");
+          NODE
       - name: Install browser test dependency
         run: |
           npm init -y
           npm install --no-save playwright
           npx playwright install --with-deps chromium
-      - name: Check HTML and mobile layout invariants
-        run: |
-          node <<'NODE'
-          const fs = require("node:fs");
-          const html = fs.readFileSync("index.html", "utf8");
-          const css = fs.readFileSync("styles.css", "utf8");
-          const sw = fs.readFileSync("sw.js", "utf8");
-          const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
-          const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
-          if (duplicates.length) throw new Error("Duplicate HTML IDs: " + [...new Set(duplicates)].join(", "));
-          for (const [label, pattern] of [
-            ["mobile file browser stacks above editor", /@media\(max-width:800px\)[\s\S]*?\.file-workspace\{display:flex;flex-direction:column/],
-            ["mobile file list scrolls horizontally", /\.file-list\{flex-direction:row/],
-            ["mobile editor and output stack vertically", /\.workspace-grid\{display:flex;flex-direction:column/]
-          ]) {
-            if (!pattern.test(css)) throw new Error("Missing layout rule: " + label);
-          }
-          for (const asset of ["./index.html", "./styles.css", "./app.js"]) {
-            if (!sw.includes(asset)) throw new Error("Service worker cache is missing " + asset);
-          }
-          for (const id of ["file-dialog", "file-dialog-form", "file-dialog-name", "file-dialog-submit", "file-dialog-cancel"]) {
-            if (!html.includes(`id="${id}"`)) throw new Error("Missing file dialog element: " + id);
-          }
-          if (!/\.mobile-editor-tools[\s\S]*?min-height:36px/.test(css)) throw new Error("Mobile editor shortcuts need touch-sized controls.");
-          if (!/\#file-dialog[\s\S]*?width:min\(420px,calc\(100% - 28px\)\)/.test(css)) throw new Error("Responsive file dialog styling is missing.");
-          const app = fs.readFileSync("app.js", "utf8");
-          if (!app.includes("v314.0.8")) throw new Error("Browser runtime must use the Python 3.14 Pyodide release.");
-          if (app.includes("docs.python.org/3.14/")) throw new Error("Documentation pages must render locally, not link to docs.python.org.");
-          if (!app.includes("./docs/indexes/python-3.14.json.gz") || !app.includes("DecompressionStream")) throw new Error("The complete compressed Python 3.14 documentation bundle is not configured.");
-          for (const feature of ["loadBundledDocsIndex", "searchOfficialDocs", "renderOfficialDoc"]) if (!app.includes("function " + feature + "(") && !app.includes("async function " + feature + "(")) throw new Error("Missing searchable documentation feature: " + feature);
-          for (const id of ["docs-archive-status", "official-doc-results"]) if (!html.includes(`id="${id}"`)) throw new Error("Missing documentation search UI element: " + id);
-          if (/\b(?:prompt|confirm)\s*\(/.test(app)) throw new Error("Native browser prompt/confirm dialogs should not be used.");
-          for (const fn of ["openFileDialog", "submitFileDialog", "renderFileList"]) {
-            if (!app.includes("function " + fn + "(")) throw new Error("Missing file manager function: " + fn);
-          }
-          console.log("HTML IDs, mobile layout, file dialogs, and cached app assets are valid.");
-          NODE
-      - name: Run browser smoke tests
+      - name: Run documentation browser tests
         run: node tests/smoke.mjs

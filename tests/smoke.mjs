@@ -47,7 +47,7 @@ assert.equal(await page.locator("#docs-search").evaluate(el=>getComputedStyle(el
 assert.ok(await page.locator("#mobile-menu").evaluate(el=>el.getBoundingClientRect().height>=44),"mobile menu should have a comfortable touch target");
 assert.ok(await page.locator(".official-doc-content").count()===0 || await page.locator(".doc-article").evaluate(el=>el.getBoundingClientRect().width>300),"article should use the available mobile width");
 await page.locator("#mobile-menu").click();
-assert.equal(await page.locator("#docs-topic-list").evaluate(el=>el.classList.contains("open")),true);
+assert.equal(await page.locator(".docs-nav").evaluate(el=>el.classList.contains("open")),true);
 await page.locator('[data-doc-path="tutorial/introduction.html"]').click();
 assert.match(await page.locator("#doc-article").innerText(),/The Python Tutorial/);
 assert.deepEqual(errors,[],"page should not emit uncaught JavaScript errors");

@@ -1,6 +1,11 @@
 name: Build Python documentation index
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_docs_index.py"
+      - ".github/workflows/build-docs-index.yml"
   workflow_dispatch:
     inputs:
       version:
@@ -20,20 +25,21 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
       - name: Generate the single-file documentation index
-        run: python scripts/build_docs_index.py --version "${{ inputs.version }}"
+        run: python scripts/build_docs_index.py --version "${{ inputs.version || '3.14' }}"
       - name: Commit the generated index
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "docs/indexes/python-${{ inputs.version }}.json"
+          git add "docs/indexes/python-${{ inputs.version || '3.14' }}.json"
           if git diff --cached --quiet; then
             echo "The documentation index is already up to date."
           else
-            git commit -m "Build Python ${{ inputs.version }} documentation search index"
+            git commit -m "Build Python ${{ inputs.version || '3.14' }} documentation search index"
             git push origin main
           fi

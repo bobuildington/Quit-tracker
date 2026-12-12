@@ -44,6 +44,9 @@ assert.equal(await page.locator("body").evaluate(el=>el.classList.contains("ligh
 await page.locator("#docs-search").fill("");
 await page.setViewportSize({width:390,height:844});
 assert.equal(await page.locator(".docs-layout").evaluate(el=>getComputedStyle(el).flexDirection),"column");
+assert.equal(await page.locator("#docs-search").evaluate(el=>getComputedStyle(el).fontSize),"16px","mobile search should avoid iOS focus zoom");
+assert.ok(await page.locator("#mobile-menu").evaluate(el=>el.getBoundingClientRect().height>=44),"mobile menu should have a comfortable touch target");
+assert.ok(await page.locator(".official-doc-content").count()===0 || await page.locator(".doc-article").evaluate(el=>el.getBoundingClientRect().width>300),"article should use the available mobile width");
 await page.locator("#mobile-menu").click();
 assert.equal(await page.locator("#sidebar").evaluate(el=>el.classList.contains("open")),true);
 await page.locator('[data-topic="strings"]').click();

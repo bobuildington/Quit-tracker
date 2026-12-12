@@ -5,6 +5,7 @@ import path from "node:path";
 import { chromium } from "playwright";
 
 const root = process.cwd();
+const docsIndexFixture = JSON.stringify({format:"python-studio-docs-index",schema:1,version:"3.14",pages:[{path:"tutorial/offline-test.html",title:"Offline Python Test Reference",text:"unique offline archive search phrase for Python documentation and functions.",snippet:"unique offline archive search phrase for Python documentation and functions."}]});
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -15,6 +16,7 @@ const mime = {
 const server = createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+    if (pathname === "/docs/indexes/python-3.14.json") { res.writeHead(200, { "content-type": "application/json; charset=utf-8" }); res.end(docsIndexFixture); return; }
     const relative = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
     const file = path.resolve(root, relative);
     if (!file.startsWith(root + path.sep) && file !== path.join(root, "index.html")) {
@@ -48,7 +50,6 @@ try {
       }
     };
   });
-  await page.route("**/docs/indexes/python-3.14.json", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({format:"python-studio-docs-index",schema:1,version:"3.14",pages:[{path:"tutorial/offline-test.html",title:"Offline Python Test Reference",text:"unique offline archive search phrase for Python documentation and functions.",snippet:"unique offline archive search phrase for Python documentation and functions."}]})}));
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
   await page.goto("http://127.0.0.1:4173", { waitUntil: "networkidle" });

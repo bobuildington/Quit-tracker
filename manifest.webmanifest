@@ -1,1 +1,18 @@
-{"name":"Python Studio","short_name":"Python Studio","description":"Python documentation, guided lessons, and a browser-based Python playground.","start_url":"./","scope":"./","display":"standalone","background_color":"#0c111a","theme_color":"#0c111a","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "Python Documentation",
+  "short_name": "Python Docs",
+  "description": "Complete searchable Python documentation hosted locally.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c111a",
+  "theme_color": "#0c111a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

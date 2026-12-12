@@ -1,58 +1,57 @@
-# Python Studio
+# Pocket Python AI Studio
 
-A static, mobile-friendly Python learning workspace for GitHub Pages.
+A mobile-friendly Python development workspace with a local Qwen coding assistant. The interface runs in your browser, Python code runs in the browser through Pyodide, and AI requests go to a llama.cpp server running on the same device.
 
-## Features
+## Current architecture
 
-- Searchable learning reference with runnable examples and direct topic links to the official Python documentation.
-- Full-text search of the official Python documentation using one generated JSON index per minor version (for example, `docs/indexes/python-3.14.json`); complete pages remain hosted by docs.python.org.
-- Browser-based Python execution powered by Pyodide (WebAssembly), with syntax highlighting, keyword and built-in autocomplete, traceback navigation to the originating project file and line, indentation, bracket pairing, and keyboard shortcuts.
-- In-browser package installer for compatible PyPI packages using micropip; installed packages last for the current browser session.
-- Project-aware autocomplete that scans project files for functions, classes, variables, imports, aliases, and local modules.
-- Runnable examples and guided beginner lessons.
-- Multi-file Python projects with create, rename, delete, and file switching; project modules can be imported by other project files, with stale module files cleared before each run.
-- Local project storage, project import/export, and JSON backups.
-- Responsive layout, persistent light/dark themes, and installable PWA shell.
-- No backend, account, or server required.
+- **Editor:** multi-file Python workspace with syntax highlighting, autocomplete, indentation helpers, tracebacks, and project save/import/export.
+- **Python runtime:** Pyodide in WebAssembly. It executes Python locally in the browser; compatible packages can be installed with micropip while online.
+- **AI assistant:** OpenAI-compatible chat requests to llama.cpp at `http://127.0.0.1:8080/v1/chat/completions`.
+- **Send to editor:** every generated fenced code block has separate Copy and Send to editor actions.
+- **Learning tools:** guided lessons and the Python reference remain available.
+- **Storage:** projects and preferences remain in browser local storage unless exported.
 
-## Publish with GitHub Pages
+## Run on Android with Termux
 
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then save.
-4. Wait for the Pages deployment, then open the published URL shown on that settings page.
+1. Start the local llama.cpp server in Termux:
 
-The app is plain HTML, CSS, and JavaScript, so no build step is required.
+   ```sh
+   cd ~/llama.cpp
+   ./build/bin/llama-server \
+     -m ~/models/qwen3.5-2b-coder-q4km.gguf \
+     --host 127.0.0.1 \
+     --port 8080 \
+     -c 4096 \
+     -t 4 \
+     -np 1 \
+     --reasoning off
+   ```
 
-## Python runtime
+2. In another Termux session, serve this repository's files:
 
-The first execution loads Pyodide 314.0.8 from jsDelivr. This is the Python 3.14-compatible Pyodide line and runs Python in the browser through WebAssembly. The app displays the interpreter's actual `sys.version` when it starts. Pyodide 314.0.0 was initially built on CPython 3.14.2; Pyodide does not promise an exact match with every CPython maintenance patch, so this browser runtime should be treated as Python 3.14-compatible, not guaranteed to be exactly CPython 3.14.10. Internet access is needed for the initial runtime download. Afterward, the service worker caches the app shell; the Python runtime itself is not currently cached for offline-first execution.
+   ```sh
+   cd ~/pocket-python-studio
+   python -m http.server 5500 --bind 127.0.0.1
+   ```
 
-Most pure-Python packages can work. Packages that require native operating-system services, unsupported binary extensions, or unrestricted networking may not work in a browser runtime.
+3. Open `http://127.0.0.1:5500` in the phone's browser.
 
-## Storage and privacy
+Keep both processes running while using the app. Keep llama-server bound to `127.0.0.1`; do not expose the model server to your local network.
 
-Projects are stored in this browser's localStorage. They are not synced between devices. Use **My projects → Export all** to create a portable JSON backup. Import that backup on another device to restore your projects.
+## Offline status and limitations
 
-## Development
+The llama.cpp model runs locally and does not need internet after the model has been downloaded. The app shell is cached by the service worker after it has been served once. **The Pyodide runtime is still downloaded from a CDN on first execution and is not yet bundled for reliable first-launch offline use.** Some documentation bundles and package installation features also require an initial download or an internet connection.
 
-Edit `index.html`, `styles.css`, and `app.js` directly. No Node.js or bundler is required.
+The next offline milestone is to place the Pyodide distribution in a local `vendor/pyodide/` directory, change the runtime loader to use that local directory, and cache those assets. Until that is completed, do not describe the entire app as fully offline.
 
+## Local development
 
-## Mobile layout
+The app is plain HTML, CSS, and JavaScript; no Node.js or bundler is required. The AI assistant expects a local llama.cpp server using the OpenAI-compatible chat-completions API.
 
-The interface includes responsive layouts for phones and tablets. On narrow screens, the Python file list becomes a horizontally scrollable strip above the editor, the editor and output stack vertically, tool controls retain touch-friendly targets, and the navigation drawer closes after a view is selected or the user taps outside it. Text inputs use mobile-friendly sizing to avoid automatic browser zoom while editing.
+## GitHub Pages
 
+GitHub Pages can still host a public preview of the static interface, but it is not the recommended runtime for the phone-local AI workflow. A hosted HTTPS page may run into browser restrictions when calling an HTTP loopback service. Use the Termux localhost server as the primary app entry point.
 
-On phones, the editor also exposes a horizontally scrollable shortcut strip for indentation, brackets, quotes, punctuation, and comments. Paired-character shortcuts place the caret between the opening and closing characters, and the editor uses a touch-friendly text size.
+## Project data
 
-File management uses in-app dialogs for creating, renaming, and deleting files instead of browser prompt boxes. The dialogs support keyboard dismissal, clear validation, and touch-sized controls on phones.
-
-
-## Official Python documentation
-
-Python Studio bundles the complete official Python documentation inside the app. It does not send users to docs.python.org to read reference pages. Each Python documentation version is represented by one compressed file, such as `docs/indexes/python-3.14.json.gz`.
-
-The bundle contains sanitized, formatted HTML for every documentation page, searchable page text, and the documentation's referenced images. Search results open the matching page inside Python Studio. Links between documentation pages are resolved locally, and the app caches the version bundle for offline use after it has been loaded once.
-
-The bundle is generated from the official HTML ZIP archive by `scripts/build_docs_index.py`. The **Build Python documentation index** GitHub Actions workflow downloads the official archive and commits the single compressed version file; the original ZIP and thousands of individual HTML files are not committed. To add another version, run the workflow manually and enter its documentation minor version (for example, `3.15` when that documentation is published).
+Projects are stored in the browser's local storage. They are not automatically synchronized with GitHub or other devices. Use **My projects → Export all** to create a JSON backup, and import that backup on another device.

@@ -23,15 +23,15 @@ from pathlib import Path
 
 
 ALLOWED_TAGS = {
-    "a", "abbr", "b", "blockquote", "br", "caption", "cite", "code", "dd",
+    "a", "abbr", "article", "aside", "b", "blockquote", "br", "button", "caption", "cite", "code", "dd",
     "del", "details", "div", "dl", "dt", "em", "figcaption", "figure",
     "h1", "h2", "h3", "h4", "h5", "h6", "hr", "i", "img", "kbd", "li",
     "ol", "p", "pre", "s", "samp", "small", "span", "strong", "sub",
-    "summary", "sup", "table", "tbody", "td", "th", "thead", "tr", "ul",
+    "summary", "sup", "table", "tbody", "td", "th", "thead", "tr", "ul", "main", "nav", "section", "header", "footer",
     "var",
 }
 VOID_TAGS = {"br", "hr", "img"}
-SKIP_TAGS = {"script", "style", "noscript", "svg", "nav", "header", "footer"}
+SKIP_TAGS = {"script", "style", "noscript", "svg"}
 SKIP_CLASSES = {
     "sphinxsidebar", "related", "headerlink", "footer", "wy-nav-side",
     "wy-side-nav-search", "breadcrumbs", "viewcode-link", "rst-versions",
@@ -184,7 +184,6 @@ def main() -> None:
             name for name in names
             if name.lower().endswith((".html", ".htm"))
             and "/_sources/" not in name
-            and "/_static/" not in name
             and prefix in name
         ]
         if not html_names:
@@ -207,8 +206,6 @@ def main() -> None:
             source = raw.decode("utf-8", errors="replace")
             relative = name.split(prefix, 1)[-1]
             title, text, rendered = parse_page(source, relative.rsplit("/", 1)[-1], relative, args.version)
-            if len(text) < 60:
-                continue
             pages.append({
                 "path": relative,
                 "title": title,
@@ -219,6 +216,8 @@ def main() -> None:
             if number % 250 == 0:
                 print(f"Processed {number:,} / {len(html_names):,} HTML files", flush=True)
 
+    if len(pages) != len(html_names):
+        raise SystemExit(f"Archive completeness check failed: found {len(html_names)} HTML files but indexed {len(pages)}.")
     if not pages:
         raise SystemExit("No documentation pages were found.")
     payload = {
@@ -237,7 +236,7 @@ def main() -> None:
             compressed.write(raw_json)
     size_mb = output.stat().st_size / (1024 * 1024)
     raw_mb = len(raw_json) / (1024 * 1024)
-    print(f"Wrote {len(pages):,} complete pages and {len(assets):,} images ({raw_mb:.1f} MiB expanded, {size_mb:.1f} MiB compressed) to {output}", flush=True)
+    print(f"Wrote every one of {len(pages):,} HTML pages and {len(assets):,} images ({raw_mb:.1f} MiB expanded, {size_mb:.1f} MiB compressed) to {output}", flush=True)
 
 
 if __name__ == "__main__":

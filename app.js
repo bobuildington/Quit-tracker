@@ -33,6 +33,7 @@ function renderSearch(query){
  const shown=matches.slice(0,30);
  box.innerHTML=shown.length?'<div class="docs-results-heading">'+matches.length.toLocaleString()+' matching pages</div>'+shown.map(({page})=>'<button class="official-doc-result" type="button" data-doc-path="'+esc(page.path)+'"><b>'+esc(page.title)+'</b><span>'+esc(page.path)+'</span><small>'+esc((page.snippet||"").slice(0,190))+'</small></button>').join(""):'<p class="docs-empty">No matching pages. Try fewer or different words.</p>';
 }
+function homePath(){return docsByPath.has("index.html")?"index.html":docsByPath.has("tutorial/index.html")?"tutorial/index.html":docsByPath.has("tutorial/introduction.html")?"tutorial/introduction.html":docs[0]?.path}
 function renderDoc(path,fragment=""){
  const page=docsByPath.get(path);
  if(!page){setStatus("This page is not included in the downloaded Python documentation archive.",true);return}
@@ -60,7 +61,7 @@ async function loadDocs(){
   ready=true;renderNavigation();
   setStatus("Official Python 3.14 archive loaded · "+docs.length.toLocaleString()+" pages · "+Object.keys(assets).length.toLocaleString()+" image assets.");
   $("#retry-docs").hidden=true;
-  const home=docsByPath.has("index.html")?"index.html":docsByPath.has("tutorial/index.html")?"tutorial/index.html":docs[0]?.path;
+  const home=homePath();
   if(home)renderDoc(home);
   renderSearch($("#docs-search").value);
  }catch(error){setStatus("Could not load the local Python reference. "+String(error),true);$("#retry-docs").hidden=false}
@@ -72,7 +73,7 @@ function init(){
  $("#official-doc-results").addEventListener("click",event=>{const button=event.target.closest("[data-doc-path]");if(button){renderDoc(button.dataset.docPath);closeMobileNav()}});
  $("#docs-topic-list").addEventListener("click",event=>{const button=event.target.closest("[data-doc-path]");if(button){renderDoc(button.dataset.docPath);closeMobileNav()}});
  $("#doc-article").addEventListener("click",event=>{
-  if(event.target.closest("#home-docs")){const home=docsByPath.has("index.html")?"index.html":"tutorial/index.html";renderDoc(home);return}
+  if(event.target.closest("#home-docs")){renderDoc(homePath());return}
   const link=event.target.closest("[data-doc-link]");
   if(link){event.preventDefault();const [path,fragment=""]=link.dataset.docLink.split("#");renderDoc(path,fragment)}
  });

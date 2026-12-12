@@ -17,6 +17,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: python-docs-index
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -41,5 +45,6 @@ jobs:
             echo "The documentation index is already up to date."
           else
             git commit -m "Build Python ${{ inputs.version || '3.14' }} documentation search index"
+            git pull --rebase origin main
             git push origin main
           fi

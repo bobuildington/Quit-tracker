@@ -35,6 +35,7 @@ assert.match(await page.locator("#doc-article").innerText(),/This page also come
 assert.equal(await page.locator('#doc-article a[href^="https://docs.python.org"]').count(),0);
 await page.locator("#theme-toggle").click();
 assert.equal(await page.locator("body").evaluate(el=>el.classList.contains("light-mode")),true);
+await page.locator("#docs-search").fill("");
 await page.setViewportSize({width:390,height:844});
 assert.equal(await page.locator(".docs-layout").evaluate(el=>getComputedStyle(el).flexDirection),"column");
 await page.locator("#mobile-menu").click();

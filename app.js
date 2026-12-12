@@ -91,7 +91,7 @@ async function loadDocs(){
  }catch(error){setStatus("Could not load the local Python reference. "+String(error),true);$("#retry-docs").hidden=false}
  finally{loading=false}
 }
-function closeMobileNav(){$("#docs-topic-list").classList.remove("open");document.body.classList.remove("mobile-nav-open");$("#mobile-menu").setAttribute("aria-expanded","false")}
+function closeMobileNav(){$(".docs-nav").classList.remove("open");document.body.classList.remove("mobile-nav-open");$("#mobile-menu").setAttribute("aria-expanded","false")}
 function init(){
  $("#docs-search").addEventListener("input",event=>renderSearch(event.target.value));
  $("#official-doc-results").addEventListener("click",event=>{const button=event.target.closest("[data-doc-path]");if(button){renderDoc(button.dataset.docPath);closeMobileNav()}});
@@ -107,7 +107,7 @@ function init(){
   const link=event.target.closest("[data-doc-link]");
   if(link){event.preventDefault();const [path,fragment=""]=link.dataset.docLink.split("#");renderDoc(path,fragment)}
  });
- $("#mobile-menu").addEventListener("click",()=>{const open=$("#docs-topic-list").classList.toggle("open");document.body.classList.toggle("mobile-nav-open",open);$("#mobile-menu").setAttribute("aria-expanded",String(open))});
+ $("#mobile-menu").addEventListener("click",()=>{const open=$(".docs-nav").classList.toggle("open");document.body.classList.toggle("mobile-nav-open",open);$("#mobile-menu").setAttribute("aria-expanded",String(open))});
  document.addEventListener("click",event=>{if(document.body.classList.contains("mobile-nav-open")&&!event.target.closest("#docs-topic-list")&&!event.target.closest("#mobile-menu"))closeMobileNav()});
  $("#theme-toggle").addEventListener("click",()=>{const light=document.body.classList.toggle("light-mode");localStorage.setItem("python-docs-theme",light?"light":"dark");$("#theme-toggle").textContent=light?"☀":"◐"});
  if(localStorage.getItem("python-docs-theme")==="light"){document.body.classList.add("light-mode");$("#theme-toggle").textContent="☀"}

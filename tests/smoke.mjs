@@ -8,6 +8,7 @@ import { chromium } from "playwright";
 const root=process.cwd();
 const fixture=gzipSync(Buffer.from(JSON.stringify({format:"python-studio-docs",schema:2,version:"3.14",pages:[
 {path:"tutorial/offline-test.html",title:"Offline Python Test Reference",terms:"|unique|offline|archive|search|phrase|python|documentation|",snippet:"unique offline archive search phrase for Python documentation.",html:'<h1 id="offline-test">Offline Python Test Reference</h1><p>unique offline archive search phrase for Python documentation.</p><pre><code>print(\'offline docs\')</code></pre><a data-doc-link="tutorial/linked-page.html#linked">Open local linked page</a>'},
+{path:"tutorial/introduction.html",title:"The Python Tutorial",terms:"|python|tutorial|introduction|",snippet:"The Python Tutorial",html:'<h1 id="tutorial">The Python Tutorial</h1><p>Introduction to Python.</p>'},
 {path:"tutorial/linked-page.html",title:"Locally Linked Page",terms:"|linked|local|documentation|content|",snippet:"linked local documentation content",html:'<h1 id="linked">Locally Linked Page</h1><p>This page also comes from the local documentation bundle.</p>'}
 ],assets:{}})));
 const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".svg":"image/svg+xml",".webmanifest":"application/manifest+json"};
@@ -25,6 +26,10 @@ assert.equal(await page.locator("#view-projects").count(),0);
 assert.equal(await page.locator("#view-lessons").count(),0);
 assert.equal(await page.locator("#code-editor").count(),0);
 assert.equal(await page.locator("#docs-topic-list button").count(),10);
+await page.locator("#doc-article [data-official-doc]").click();
+assert.match(await page.locator("#doc-article").innerText(),/The Python Tutorial/);
+await page.locator("#back-to-reference").click();
+assert.match(await page.locator("#doc-article").innerText(),/Python basics/);
 await page.locator("#docs-search").fill("unique offline archive search phrase");
 assert.equal(await page.locator('[data-official-doc="tutorial/offline-test.html"]').count(),1);
 await page.locator('[data-official-doc="tutorial/offline-test.html"]').click();

@@ -117,6 +117,7 @@ try {
   // Full-text search is loaded from one versioned JSON index file.
   await page.reload({ waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Explore documentation" }).click();
+  await page.locator('#docs-topic-list button[data-topic="functions"]').click();
   await page.waitForFunction(() => document.querySelector("#docs-archive-status")?.textContent.includes("1 pages"));
   await page.locator("#docs-search").fill("unique offline archive search phrase");
   await page.locator('[data-official-doc="tutorial/offline-test.html"]').click();

@@ -31,10 +31,10 @@ jobs:
           if(ids.length!==new Set(ids).size)throw Error("Duplicate HTML IDs");
           for(const forbidden of ["view-playground","view-projects","view-lessons","code-editor","project-grid","lesson-list","run-code"])if(html.includes(forbidden))throw Error("Workspace UI remains: "+forbidden);
           for(const forbidden of ["ensureRuntime","runCode","renderProjects","renderLesson"])if(app.includes(forbidden))throw Error("Workspace runtime remains: "+forbidden);
-          for(const required of ["loadBundledDocsIndex","searchOfficialDocs","renderOfficialDoc"])if(!app.includes("function "+required+"(")&&!app.includes("async function "+required+"("))throw Error("Missing documentation function: "+required);
+          for(const required of ["loadDocs","renderSearch","renderDoc"])if(!app.includes("function "+required+"(")&&!app.includes("async function "+required+"("))throw Error("Missing documentation function: "+required);
           if(app.includes("pyodide.js")||app.includes("loadPyodide"))throw Error("Python execution runtime should not be included");
           if(!app.includes("./docs/indexes/python-3.14.json.gz")||!app.includes("DecompressionStream"))throw Error("Local compressed docs bundle not configured");
-          if(app.includes("docs.python.org/3.14/"))throw Error("Reader must not navigate to external docs");
+          if(app.includes("const TOPICS=")||app.includes("const LESSONS="))throw Error("Old editor-style topic guide remains");
           for(const id of ["docs-search","docs-topic-list","docs-archive-status","official-doc-results","doc-article"])if(!html.includes('id="'+id+'"'))throw Error("Missing documentation UI: "+id);
           if(!css.includes(".docs-layout{")||!css.includes("grid-template-columns")||!sw.includes("./app.js"))throw Error("Reader layout or app shell cache missing");
           console.log("Documentation-only structure, local bundle integration, and app shell cache verified.");

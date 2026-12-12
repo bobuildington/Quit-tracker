@@ -6,7 +6,7 @@ import { gzipSync } from "node:zlib";
 import { chromium } from "playwright";
 
 const root=process.cwd();
-const fixture=gzipSync(Buffer.from(JSON.stringify({format:"python-studio-docs",schema:2,version:"3.14",pages:[
+const fixture=gzipSync(Buffer.from(JSON.stringify({format:"python-studio-docs",schema:2,version:"3.14",pageCount:3,pages:[
 {path:"tutorial/offline-test.html",title:"Offline Python Test Reference",terms:"|unique|offline|archive|search|phrase|python|documentation|",snippet:"unique offline archive search phrase for Python documentation.",html:'<h1 id="offline-test">Offline Python Test Reference</h1><p>unique offline archive search phrase for Python documentation.</p><pre><code>print(\'offline docs\')</code></pre><a data-doc-link="tutorial/linked-page.html#linked">Open local linked page</a>'},
 {path:"tutorial/introduction.html",title:"The Python Tutorial",terms:"|python|tutorial|introduction|",snippet:"The Python Tutorial",html:'<h1 id="tutorial">The Python Tutorial</h1><p>Introduction to Python.</p>'},
 {path:"tutorial/linked-page.html",title:"Locally Linked Page",terms:"|linked|local|documentation|content|",snippet:"linked local documentation content",html:'<h1 id="linked">Locally Linked Page</h1><p>This page also comes from the local documentation bundle.</p>'}
@@ -30,7 +30,7 @@ assert.ok(await page.locator("#docs-topic-list .doc-nav-group").count()>0,"offic
 assert.match(await page.locator("#doc-article").innerText(),/The Python Tutorial/);
 assert.equal(await page.locator("#doc-article [data-official-doc]").count(),0,"the guide should not use the old topic-summary flow");
 await page.locator("#docs-search").fill("unique offline archive search phrase");
-assert.equal(await page.locator('[data-official-doc="tutorial/offline-test.html"]').count(),1);
+assert.equal(await page.locator('[data-doc-path="tutorial/offline-test.html"]').count(),1);
 await page.locator('#official-doc-results [data-doc-path="tutorial/offline-test.html"]').click();
 assert.match(await page.locator("#doc-article").innerText(),/Offline Python Test Reference/);
 assert.equal(await page.locator("#doc-article pre code").textContent(),"print('offline docs')");
@@ -43,7 +43,6 @@ await page.locator("#docs-search").fill("");
 await page.setViewportSize({width:390,height:844});
 assert.equal(await page.locator(".docs-layout").evaluate(el=>getComputedStyle(el).display),"block");
 assert.equal(await page.locator("#docs-search").evaluate(el=>getComputedStyle(el).fontSize),"16px","mobile search should avoid iOS focus zoom");
-assert.ok(await page.locator("#mobile-menu").evaluate(el=>el.getBoundingClientRect().height>=44),"mobile menu should have a comfortable touch target");
 assert.ok(await page.locator("#mobile-menu").evaluate(el=>el.getBoundingClientRect().height>=44),"mobile menu should have a comfortable touch target");
 assert.ok(await page.locator(".official-doc-content").count()===0 || await page.locator(".doc-article").evaluate(el=>el.getBoundingClientRect().width>300),"article should use the available mobile width");
 await page.locator("#mobile-menu").click();

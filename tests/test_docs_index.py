@@ -15,7 +15,7 @@ class DocumentationIndexParserTests(unittest.TestCase):
         <main><h1 id="example">Example heading</h1>
         <p>The searchable documentation body includes pathlib and file handling.</p>
         <pre><code>from pathlib import Path</code></pre>
-        <a href="library/pathlib.html#path">Path documentation</a>
+        <a href="../library/pathlib.html#path">Path documentation</a>
         <img src="../_images/example.png" onerror="alert(1)" alt="Example diagram">
         </main></body></html>
         """

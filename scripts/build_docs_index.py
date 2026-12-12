@@ -31,37 +31,38 @@ class DocumentationText(HTMLParser):
         self.parts: list[str] = []
         self.title_parts: list[str] = []
         self.in_title = False
-        self.skip_depth = 0
-        self.skip_stack: list[str] = []
+        self.stack: list[tuple[str, bool]] = []
+
+    def _inside_skipped_element(self) -> bool:
+        return bool(self.stack and self.stack[-1][1])
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attrs_map = dict(attrs)
         classes = set((attrs_map.get("class") or "").split())
-        skip = tag in self.SKIP_TAGS or bool(classes & self.SKIP_CLASSES)
-        if self.skip_depth:
-            self.skip_depth += 1
-        elif skip:
-            self.skip_depth = 1
-        self.skip_stack.append(tag)
-        if tag == "title" and not self.skip_depth:
+        inherited_skip = self._inside_skipped_element()
+        skip = inherited_skip or tag in self.SKIP_TAGS or bool(classes & self.SKIP_CLASSES)
+        if tag not in self.VOID_TAGS:
+            self.stack.append((tag, skip))
+        if tag == "title" and not skip:
             self.in_title = True
-        if tag in {"p", "div", "section", "article", "li", "dd", "dt", "h1", "h2", "h3", "h4", "pre", "tr"}:
+        if not skip and tag in {"p", "div", "section", "article", "li", "dd", "dt", "h1", "h2", "h3", "h4", "pre", "tr"}:
             self.parts.append(" ")
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
             self.in_title = False
-        if self.skip_depth:
-            self.skip_depth -= 1
-        if tag in {"p", "div", "section", "article", "li", "dd", "dt", "h1", "h2", "h3", "h4", "pre", "tr"}:
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                break
+        if not self._inside_skipped_element() and tag in {"p", "div", "section", "article", "li", "dd", "dt", "h1", "h2", "h3", "h4", "pre", "tr"}:
             self.parts.append(" ")
 
     def handle_data(self, data: str) -> None:
-        if self.in_title and not self.skip_depth:
+        if self.in_title and not self._inside_skipped_element():
             self.title_parts.append(data)
-        if not self.skip_depth:
+        if not self._inside_skipped_element():
             self.parts.append(data)
-
 
 def parse_page(source: str, fallback_title: str) -> tuple[str, str]:
     parser = DocumentationText()

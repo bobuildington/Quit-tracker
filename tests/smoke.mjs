@@ -104,6 +104,13 @@ try {
   await page.locator('#view-home [data-go="lessons"]').click();
   assert.equal(await page.locator("#view-lessons").evaluate(el => el.classList.contains("active")), true);
   assert.equal(await page.locator("#lesson-list .lesson-choice").count(), 11);
+  assert.equal(await page.locator("#lesson-progress-label").textContent(), "0 of 11 lessons completed");
+  assert.equal(await page.locator("#check-lesson").count(), 1);
+  assert.equal(await page.locator("#lesson-progress-fill").getAttribute("role"), "progressbar");
+  await page.locator("#lesson-list [data-lesson=\"1\"]").click();
+  assert.match(await page.locator("#lesson-content").textContent(), /Variables and types/);
+  await page.locator("#reset-lesson-progress").click();
+  assert.equal(await page.locator("#lesson-progress-label").textContent(), "0 of 11 lessons completed");
 
   // Return to documentation and load a deterministic offline ZIP fixture.
   await page.reload({ waitUntil: "networkidle" });

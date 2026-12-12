@@ -30,7 +30,7 @@ assert.ok(await page.locator("#docs-topic-list .doc-nav-group").count()>0,"offic
 assert.match(await page.locator("#doc-article").innerText(),/The Python Tutorial/);
 assert.equal(await page.locator("#doc-article [data-official-doc]").count(),0,"the guide should not use the old topic-summary flow");
 await page.locator("#docs-search").fill("unique offline archive search phrase");
-assert.equal(await page.locator('[data-doc-path="tutorial/offline-test.html"]').count(),1);
+assert.equal(await page.locator('#official-doc-results [data-doc-path="tutorial/offline-test.html"]').count(),1);
 await page.locator('#official-doc-results [data-doc-path="tutorial/offline-test.html"]').click();
 assert.match(await page.locator("#doc-article").innerText(),/Offline Python Test Reference/);
 assert.equal(await page.locator("#doc-article pre code").textContent(),"print('offline docs')");

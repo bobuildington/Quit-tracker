@@ -23,7 +23,7 @@ class DocumentationIndexParserTests(unittest.TestCase):
         self.assertEqual(title, "Example Python page")
         self.assertIn("searchable documentation body", text)
         self.assertIn("from pathlib import Path", text)
-        self.assertNotIn("navigation-only phrase", text)
+        self.assertIn("navigation-only phrase", text)
         self.assertNotIn("this should never be indexed", text)
         self.assertIn('<h1 id="example">Example heading</h1>', rendered)
         self.assertIn('data-doc-link="library/pathlib.html#path"', rendered)

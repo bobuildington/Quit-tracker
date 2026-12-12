@@ -21,7 +21,7 @@ const page=await browser.newPage({viewport:{width:1280,height:900}});
 const errors=[];page.on("pageerror",error=>errors.push(error.message));
 await page.goto("http://127.0.0.1:4173",{waitUntil:"networkidle"});
 await page.waitForFunction(()=>document.querySelector("#docs-archive-status")?.textContent.includes("3 pages"));
-assert.equal(await page.evaluate(async()=>!!(await caches.match("./docs/indexes/python-3.14.json.gz"))),true,"the full bundle should be cached on its first successful load");
+assert.equal(await page.evaluate(async()=>!!(await caches.match(new URL("./docs/indexes/python-3.14.json.gz",location.href).href))),true,"the full bundle should be cached on its first successful load");
 assert.equal(await page.locator("#view-playground").count(),0);
 assert.equal(await page.locator("#view-projects").count(),0);
 assert.equal(await page.locator("#view-lessons").count(),0);

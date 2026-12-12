@@ -4,8 +4,8 @@ A static, mobile-friendly Python learning workspace for GitHub Pages.
 
 ## Features
 
-- Searchable learning reference with runnable examples and direct topic links to the official Python 3.14 documentation.
-- Direct access to the official Python 3.14 HTML documentation archive (ZIP), plus full-text search handoff to docs.python.org without copying the full archive into the repository.
+- Searchable learning reference with runnable examples and direct topic links to the official Python documentation.
+- Full-text search of the official Python documentation using one generated JSON index per minor version (for example, `docs/indexes/python-3.14.json`); complete pages remain hosted by docs.python.org.
 - Browser-based Python execution powered by Pyodide (WebAssembly), with syntax highlighting, keyword and built-in autocomplete, traceback navigation to the originating project file and line, indentation, bracket pairing, and keyboard shortcuts.
 - In-browser package installer for compatible PyPI packages using micropip; installed packages last for the current browser session.
 - Project-aware autocomplete that scans project files for functions, classes, variables, imports, aliases, and local modules.
@@ -51,12 +51,8 @@ File management uses in-app dialogs for creating, renaming, and deleting files i
 
 ## Official Python documentation
 
-The Documentation page links each learning topic to its corresponding page on [docs.python.org/3.14](https://docs.python.org/3.14/). It also links directly to the upstream HTML ZIP archive. The archive is intentionally not committed into this repository: the complete reference is maintained by the Python Software Foundation and can be downloaded separately when an offline copy is needed.
+Python Studio uses a single generated search-index file per documentation version rather than copying thousands of HTML files into the repository. The index contains page titles, paths, snippets, and normalized full text so searches cover the complete official reference. Search results link to the matching full page hosted by the Python documentation site.
 
+The index is generated directly from the official HTML ZIP archive by `scripts/build_docs_index.py`. The **Build Python documentation index** GitHub Actions workflow downloads the official archive, extracts searchable text, and commits one file such as `docs/indexes/python-3.14.json`. The ZIP and individual HTML pages are not committed. To add another version, run the workflow manually and enter its documentation minor version (for example, `3.15` when that documentation is published).
 
-### Loading the full official documentation offline
-
-On the Documentation page, choose **Load official HTML ZIP** and select the HTML archive downloaded from the Python 3.14 documentation site. Python Studio reads the archive in your browser, indexes its HTML pages for full-reference search, and lets you open matching pages inside the app. The ZIP is saved in this browser using IndexedDB so you can load it again later; it is not uploaded to a server or committed to the repository. The first import needs a connection to load the ZIP reader library. The archive and ZIP reader are saved locally in IndexedDB, so you can reload and use the reference offline after the first successful import. The browser may need several seconds and additional memory to index the archive, especially on a phone.
-
-
-The Documentation page now includes a direct **Download official Python 3.14 ZIP** link. Download the archive from the official Python site, then choose the downloaded ZIP in Python Studio. The archive is roughly 13 MB and remains in browser storage. Python Studio also includes additional guided lessons on dictionaries, exceptions, comprehensions, files, standard-library modules, and classes.
+The documentation index is loaded only when the Documentation view is opened. The browser searches the local JSON index; opening a result takes the user to the canonical page on docs.python.org.

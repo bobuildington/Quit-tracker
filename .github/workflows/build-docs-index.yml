@@ -45,6 +45,16 @@ jobs:
             echo "The documentation index is already up to date."
           else
             git commit -m "Build complete Python ${{ inputs.version || '3.14' }} documentation bundle"
-            git pull --rebase origin main
-            git push origin main
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              if [ "$attempt" -eq 5 ]; then
+                echo "Could not push the generated documentation bundle after 5 attempts."
+                exit 1
+              fi
+              sleep $((attempt * 2))
+            done
           fi

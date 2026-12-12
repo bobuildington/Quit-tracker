@@ -245,3 +245,38 @@ body.light-mode #file-dialog-name{background:#fff;color:#20283a;border-color:#d5
 .lesson-check-status.error{color:#d66b76}
 .lesson-actions button:disabled{opacity:.6;cursor:wait}
 @media(max-width:800px){.lesson-progress{margin-bottom:13px}.lesson-actions{display:grid;grid-template-columns:1fr}.lesson-actions button{width:100%}}
+
+
+/* Full official Python documentation rendered inside the reference view */
+.official-doc-toolbar{position:sticky;top:0;z-index:2;padding:8px 0;background:var(--panel);border-bottom:1px solid var(--line)}
+.official-doc-toolbar span{font-size:9px;color:var(--muted);letter-spacing:.08em}
+.official-doc-content{max-width:100%;color:var(--text);font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.official-doc-content h1,.official-doc-content h2,.official-doc-content h3,.official-doc-content h4,.official-doc-content h5,.official-doc-content h6{color:var(--text);line-height:1.25;margin:1.5em 0 .55em;scroll-margin-top:55px}
+.official-doc-content h1{font-size:25px}
+.official-doc-content h2{font-size:21px}
+.official-doc-content h3{font-size:17px}
+.official-doc-content h4{font-size:14px}
+.official-doc-content p,.official-doc-content li,.official-doc-content dd{color:var(--muted);font-size:13px;line-height:1.7}
+.official-doc-content a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.official-doc-content code,.official-doc-content kbd,.official-doc-content samp{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.official-doc-content p code,.official-doc-content li code,.official-doc-content td code{padding:1px 4px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--text);font-size:.92em}
+.official-doc-content pre{max-width:100%;overflow:auto;padding:13px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+.official-doc-content pre code{font:inherit;white-space:pre}
+.official-doc-content blockquote{margin:14px 0;padding:8px 14px;border-left:3px solid var(--accent);background:var(--panel);color:var(--muted)}
+.official-doc-content table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;margin:14px 0}
+.official-doc-content th,.official-doc-content td{padding:7px 9px;border:1px solid var(--line);text-align:left;vertical-align:top}
+.official-doc-content th{background:var(--panel);color:var(--text)}
+.official-doc-content img{max-width:100%;height:auto;object-fit:contain}
+.official-doc-content figure{margin:18px 0;text-align:center}
+.official-doc-content figcaption{font-size:11px;color:var(--muted)}
+.official-doc-content hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.official-doc-content .admonition,.official-doc-content .note,.official-doc-content .warning,.official-doc-content .important,.official-doc-content .tip{margin:14px 0;padding:12px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:7px;background:var(--panel)}
+.official-doc-content .admonition-title{font-weight:700;color:var(--text)}
+.official-doc-content .highlight{margin:12px 0}
+.official-doc-content .rubric{font-weight:700}
+.official-doc-content .versionmodified{font-style:italic;color:var(--muted)}
+.official-doc-content dl{margin:12px 0}
+.official-doc-content dt{margin-top:10px;font-weight:700;color:var(--text)}
+.official-doc-content dd{margin-left:18px}
+.official-doc-content .math{overflow-x:auto}
+@media(max-width:800px){.official-doc-toolbar{position:static}.official-doc-content h1{font-size:22px}.official-doc-content pre{font-size:11px}}

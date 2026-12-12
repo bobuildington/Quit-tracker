@@ -51,8 +51,8 @@ File management uses in-app dialogs for creating, renaming, and deleting files i
 
 ## Official Python documentation
 
-Python Studio uses a single generated search-index file per documentation version rather than copying thousands of HTML files into the repository. The index contains page titles, paths, snippets, and normalized full text so searches cover the complete official reference. Search results link to the matching full page hosted by the Python documentation site.
+Python Studio bundles the complete official Python documentation inside the app. It does not send users to docs.python.org to read reference pages. Each Python documentation version is represented by one compressed file, such as `docs/indexes/python-3.14.json.gz`.
 
-The index is generated directly from the official HTML ZIP archive by `scripts/build_docs_index.py`. The **Build Python documentation index** GitHub Actions workflow downloads the official archive, extracts searchable text, and commits one file such as `docs/indexes/python-3.14.json`. The ZIP and individual HTML pages are not committed. To add another version, run the workflow manually and enter its documentation minor version (for example, `3.15` when that documentation is published).
+The bundle contains sanitized, formatted HTML for every documentation page, searchable page text, and the documentation's referenced images. Search results open the matching page inside Python Studio. Links between documentation pages are resolved locally, and the app caches the version bundle for offline use after it has been loaded once.
 
-The documentation index is loaded only when the Documentation view is opened. The browser searches the local JSON index; opening a result takes the user to the canonical page on docs.python.org.
+The bundle is generated from the official HTML ZIP archive by `scripts/build_docs_index.py`. The **Build Python documentation index** GitHub Actions workflow downloads the official archive and commits the single compressed version file; the original ZIP and thousands of individual HTML files are not committed. To add another version, run the workflow manually and enter its documentation minor version (for example, `3.15` when that documentation is published).

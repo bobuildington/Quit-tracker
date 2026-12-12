@@ -48,6 +48,7 @@ try {
       }
     };
   });
+  await page.route("**/docs/indexes/python-3.14.json", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({format:"python-studio-docs-index",schema:1,version:"3.14",pages:[{path:"tutorial/offline-test.html",title:"Offline Python Test Reference",text:"unique offline archive search phrase for Python documentation and functions.",snippet:"unique offline archive search phrase for Python documentation and functions."}]})}));
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
   await page.goto("http://127.0.0.1:4173", { waitUntil: "networkidle" });
@@ -98,7 +99,7 @@ try {
   await page.locator('#docs-topic-list button[data-topic="functions"]').click();
   assert.equal(await page.locator(".official-topic-link a").getAttribute("href"), "https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions");
   assert.equal(await page.locator(".docs-official-actions a").count(), 2);
-  assert.equal(await page.locator("#download-official-docs").getAttribute("href"), "https://docs.python.org/3.14/archives/python-3.14-docs-html.zip");
+  await page.waitForFunction(() => document.querySelector("#docs-archive-status")?.textContent.includes("1 pages"));
   // The lesson entry point is the overview feature card, not a sidebar nav item.
   await page.reload({ waitUntil: "networkidle" });
   await page.locator('#view-home [data-go="lessons"]').click();
@@ -112,18 +113,14 @@ try {
   await page.locator("#reset-lesson-progress").click();
   assert.equal(await page.locator("#lesson-progress-label").textContent(), "0 of 11 lessons completed");
 
-  // Return to documentation and load a deterministic offline ZIP fixture.
+  // Full-text search is loaded from one versioned JSON index file.
   await page.reload({ waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Explore documentation" }).click();
-  await page.locator('#docs-topic-list button[data-topic="functions"]').click();
-  assert.equal(await page.locator("#doc-article h2").textContent(), "Functions");
-  await page.locator("#docs-archive-file").setInputFiles({ name: "python-3.14-docs-html.zip", mimeType: "application/zip", buffer: Buffer.from("test archive") });
-  await page.waitForFunction(() => document.querySelector("#docs-archive-status")?.textContent.includes("indexed and saved in this browser"));
+  await page.waitForFunction(() => document.querySelector("#docs-archive-status")?.textContent.includes("1 pages"));
   await page.locator("#docs-search").fill("unique offline archive search phrase");
   await page.locator('[data-official-doc="tutorial/offline-test.html"]').click();
-  await page.waitForFunction(() => document.querySelector("#doc-article h2")?.textContent === "Offline Python Test Reference");
   assert.equal(await page.locator("#doc-article h2").textContent(), "Offline Python Test Reference");
-  assert.match(await page.locator(".official-doc-content").textContent(), /unique offline archive search phrase/);
+  assert.equal(await page.locator("#doc-article a").last().getAttribute("href"), "https://docs.python.org/3.14/tutorial/offline-test.html");
   await page.locator("#back-to-learning-reference").click();
   assert.equal(await page.locator("#doc-article h2").textContent(), "Functions");
 

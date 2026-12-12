@@ -20,7 +20,7 @@ browser=await chromium.launch({headless:true});
 const page=await browser.newPage({viewport:{width:1280,height:900}});
 const errors=[];page.on("pageerror",error=>errors.push(error.message));
 await page.goto("http://127.0.0.1:4173",{waitUntil:"networkidle"});
-await page.waitForFunction(()=>document.querySelector("#docs-archive-status")?.textContent.includes("2 pages"));
+await page.waitForFunction(()=>document.querySelector("#docs-archive-status")?.textContent.includes("3 pages"));
 assert.equal(await page.locator("#view-playground").count(),0);
 assert.equal(await page.locator("#view-projects").count(),0);
 assert.equal(await page.locator("#view-lessons").count(),0);

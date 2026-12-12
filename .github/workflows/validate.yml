@@ -53,8 +53,8 @@ jobs:
           if (!/\#file-dialog[\s\S]*?width:min\(420px,calc\(100% - 28px\)\)/.test(css)) throw new Error("Responsive file dialog styling is missing.");
           const app = fs.readFileSync("app.js", "utf8");
           if (!app.includes("v314.0.8")) throw new Error("Browser runtime must use the Python 3.14 Pyodide release.");
-          if (!app.includes("docs.python.org/3.14/")) throw new Error("Topic links must point to official Python 3.14 documentation.");
-          if (!app.includes("./docs/indexes/python-3.14.json")) throw new Error("The versioned Python 3.14 search index is not configured.");
+          if (app.includes("docs.python.org/3.14/")) throw new Error("Documentation pages must render locally, not link to docs.python.org.");
+          if (!app.includes("./docs/indexes/python-3.14.json.gz") || !app.includes("DecompressionStream")) throw new Error("The complete compressed Python 3.14 documentation bundle is not configured.");
           for (const feature of ["loadBundledDocsIndex", "searchOfficialDocs", "renderOfficialDoc"]) if (!app.includes("function " + feature + "(") && !app.includes("async function " + feature + "(")) throw new Error("Missing searchable documentation feature: " + feature);
           for (const id of ["docs-archive-status", "official-doc-results"]) if (!html.includes(`id="${id}"`)) throw new Error("Missing documentation search UI element: " + id);
           if (/\b(?:prompt|confirm)\s*\(/.test(app)) throw new Error("Native browser prompt/confirm dialogs should not be used.");

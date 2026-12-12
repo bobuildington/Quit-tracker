@@ -1,4 +1,4 @@
-const CACHE="python-studio-v24";
+const CACHE="python-studio-v25";
 const ASSETS=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon.svg"];
 
 self.addEventListener("install",event=>{
@@ -14,8 +14,8 @@ self.addEventListener("fetch",event=>{
   const url=new URL(event.request.url);
   if(url.origin!==location.origin)return;
 
-  // Documentation indexes are refreshed from the network when online, but
-  // the last successful version remains available for offline searching.
+  // Complete version bundles are refreshed from the network when online,
+  // while the last successful bundle remains available for offline reading.
   if(url.pathname.includes("/docs/indexes/")){
     event.respondWith(
       fetch(event.request,{cache:"no-cache"}).then(response=>{

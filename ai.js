@@ -1,7 +1,6 @@
 (() => {
   "use strict";
 
-  const API_KEY = "pocket-python-local";
   const $ = (selector) => document.querySelector(selector);
   const chat = $("#ai-chat");
   const form = $("#ai-form");
@@ -136,7 +135,7 @@
     try {
       const response = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + API_KEY },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           messages,
           temperature: 0.2,

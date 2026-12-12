@@ -111,3 +111,7 @@
 .docs-copy-button{position:absolute;top:6px;right:7px;z-index:2;min-height:28px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--muted);font-size:10px;font-weight:650}
 .docs-copy-button:hover{color:var(--text);border-color:var(--accent)}
 @media(max-width:700px){.docs-copy-button{min-height:34px;padding:6px 11px;font-size:11px;top:5px;right:5px}.docs-code-block>pre{padding-top:43px!important}}
+
+.docs-nav{display:flex;flex-direction:column;min-height:0}
+.docs-nav>.topic-nav{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+@media(max-width:700px){.docs-nav{display:flex}.docs-nav>.topic-nav{flex:1;min-height:0;overflow:auto}}

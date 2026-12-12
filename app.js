@@ -41,7 +41,7 @@ function renderDoc(path,fragment=""){
  $("#doc-article").innerHTML='<div class="official-doc-toolbar"><button type="button" class="secondary-button" id="home-docs">⌂ Documentation home</button><span>'+esc(page.title)+'</span></div><div class="official-doc-content">'+html+'</div>';
  $("#doc-article").scrollTop=0;
  if(fragment)requestAnimationFrame(()=>document.getElementById(decodeURIComponent(fragment))?.scrollIntoView({block:"start"}));
- else window.scrollTo({top:0,behavior:"instant"});
+ else window.scrollTo(0,0);
 }
 async function loadDocs(){
  if(ready||loading)return;loading=true;setStatus("Loading the complete local Python 3.14 documentation…");
@@ -49,13 +49,14 @@ async function loadDocs(){
   const response=await fetch("./docs/indexes/python-3.14.json.gz",{cache:"force-cache"});
   if(!response.ok)throw new Error("Bundle request failed ("+response.status+").");
   if(!("DecompressionStream"in window))throw new Error("This browser cannot decompress the local documentation archive.");
-  const stream=new Blob([await response.arrayBuffer()]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const compressed=await response.arrayBuffer();
+  if("caches"in window){try{const cache=await caches.open("python-docs-v2");await cache.put(new Request(new URL("./docs/indexes/python-3.14.json.gz",location.href)),new Response(compressed.slice(0),{headers:{"Content-Type":"application/gzip"}}))}catch{}}
+  const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
   const data=await new Response(stream).json();
   if(data.format!=="python-studio-docs"||data.schema!==2||data.version!=="3.14"||!Array.isArray(data.pages))throw new Error("The downloaded documentation archive has an unsupported format.");
   docs=data.pages.filter(page=>page&&typeof page.path==="string"&&typeof page.title==="string"&&typeof page.terms==="string"&&typeof page.html==="string");
   docsByPath=new Map(docs.map(page=>[page.path,page]));assets=data.assets||{};
   if(docs.length!==data.pageCount)throw new Error("Archive integrity check failed: expected "+data.pageCount+" pages but loaded "+docs.length+".");
-  if("caches"in window){try{const cache=await caches.open("python-docs-v2");await cache.put(new Request(new URL("./docs/indexes/python-3.14.json.gz",location.href)),new Response(await new Response(stream).arrayBuffer()))}catch{}}
   ready=true;renderNavigation();
   setStatus("Official Python 3.14 archive loaded · "+docs.length.toLocaleString()+" pages · "+Object.keys(assets).length.toLocaleString()+" image assets.");
   $("#retry-docs").hidden=true;

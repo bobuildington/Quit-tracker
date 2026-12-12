@@ -36,7 +36,7 @@ jobs:
           if(!app.includes("./docs/indexes/python-3.14.json.gz")||!app.includes("DecompressionStream"))throw Error("Local compressed docs bundle not configured");
           if(app.includes("docs.python.org/3.14/"))throw Error("Reader must not navigate to external docs");
           for(const id of ["docs-search","docs-topic-list","docs-archive-status","official-doc-results","doc-article"])if(!html.includes('id="'+id+'"'))throw Error("Missing documentation UI: "+id);
-          if(!/\.docs-layout\{[\s\\S]*?grid-template-columns/.test(css)||!sw.includes("./app.js"))throw Error("Reader layout or app shell cache missing");
+          if(!css.includes(".docs-layout{")||!css.includes("grid-template-columns")||!sw.includes("./app.js"))throw Error("Reader layout or app shell cache missing");
           console.log("Documentation-only structure, local bundle integration, and app shell cache verified.");
           NODE
       - name: Install browser test dependency

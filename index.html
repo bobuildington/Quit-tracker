@@ -2,89 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10151f"><meta name="description" content="Python Studio — searchable Python documentation, interactive lessons, and a browser-based Python IDE.">
+<meta name="theme-color" content="#10151f"><meta name="description" content="A complete, searchable, locally hosted reference for the Python programming language.">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>Python Studio</title><link rel="stylesheet" href="./styles.css">
+<title>Python Documentation</title><link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <div class="app-shell">
 <aside class="sidebar" id="sidebar">
-  <a class="brand" href="#home"><span class="brand-mark">Py</span><span><b>Python Studio</b><small>Learn · Build · Run</small></span></a>
-  <div class="side-label">WORKSPACE</div>
-  <button class="nav-item active" data-view="home"><span>⌂</span> Overview</button>
-  <button class="nav-item" data-view="playground"><span>⌘</span> Python playground</button>
-  <button class="nav-item" data-view="projects"><span>▤</span> My projects</button>
-  <div class="side-label">LEARN PYTHON</div>
-  <div id="side-topics" class="topic-nav"></div>
-  <div class="sidebar-bottom"><span class="status-dot"></span><span id="runtime-status">Python runtime not loaded</span></div>
+<a class="brand" href="./"><span class="brand-mark">Py</span><span><b>Python Documentation</b><small>Complete local reference</small></span></a>
+<div class="side-label">REFERENCE TOPICS</div><nav id="docs-topic-list" class="topic-nav" aria-label="Python documentation topics"></nav>
+<div class="sidebar-bottom"><span class="status-dot ready"></span><span>Documentation hosted locally</span></div>
 </aside>
 <div class="main-column">
-<header class="topbar">
-  <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
-  <div class="breadcrumbs"><span>Python Studio</span><span class="crumb-sep">/</span><b id="crumb-current">Overview</b></div>
-  <div class="top-actions"><button class="quiet-button" id="theme-toggle" title="Toggle theme">◐</button><button class="run-top" id="top-run">▶ Run code</button></div>
-</header>
-<main id="main" tabindex="-1">
-<section class="view active" id="view-home">
-  <div class="hero">
-    <div class="eyebrow">YOUR PYTHON WORKSPACE</div>
-    <h1>Think it. <span>Code it.</span><br>Run it in Python.</h1>
-    <p>A practical Python reference, interactive learning space, and real Python playground — all in your browser.</p>
-    <div class="hero-actions"><button class="primary-button" data-go="playground">Open playground <span>→</span></button><button class="secondary-button" data-go="docs">Explore documentation</button></div>
-    <div class="hero-glow"></div><div class="hero-code"><span class="code-muted"># your next idea</span><br><span class="code-purple">def</span> <span class="code-blue">make_something</span>():<br>&nbsp;&nbsp;message = <span class="code-green">"Hello, Python!"</span><br>&nbsp;&nbsp;<span class="code-yellow">print</span>(message)<br><br><span class="code-blue">make_something</span>()<span class="cursor"></span></div>
-  </div>
-  <div class="section-heading"><div><div class="eyebrow">GET STARTED</div><h2>Your workspace</h2></div><span class="muted">Everything in one place</span></div>
-  <div class="feature-grid">
-    <button class="feature-card" data-go="playground"><span class="feature-icon purple">⌘</span><b>Python playground</b><p>Write and run actual Python in the browser with a persistent workspace.</p><span class="card-link">Start coding →</span></button>
-    <button class="feature-card" data-go="docs"><span class="feature-icon blue">⌕</span><b>Python reference</b><p>Search language concepts, syntax, built-ins, examples, and standard library topics.</p><span class="card-link">Browse reference →</span></button>
-    <button class="feature-card" data-go="lessons"><span class="feature-icon green">◈</span><b>Guided lessons</b><p>Build understanding with short explanations and runnable examples.</p><span class="card-link">Start learning →</span></button>
-    <button class="feature-card" data-go="projects"><span class="feature-icon orange">▤</span><b>Your projects</b><p>Save snippets and projects locally, reopen them, and export your work.</p><span class="card-link">View projects →</span></button>
-  </div>
-  <div class="section-heading"><div><div class="eyebrow">THE LANGUAGE</div><h2>Explore Python</h2></div></div>
-  <div class="topic-grid" id="home-topics"></div>
-  <div class="notice"><b>Runs on your device.</b> Python executes locally in your browser using WebAssembly (Pyodide). Your saved projects stay in this browser unless you export them.</div>
-</section>
-<section class="view" id="view-playground">
-  <div class="page-heading"><div><div class="eyebrow">PYTHON 3 · WEBASSEMBLY</div><h1>Playground</h1><p>Write Python, run it, inspect the output, and keep your work.</p></div><span class="runtime-pill" id="runtime-pill"><i></i><span>Runtime idle</span></span></div>
-  <div class="editor-toolbar"><div class="file-tab"><span class="python-icon">Py</span><span id="active-filename">main.py</span><span class="tab-dot"></span></div><div class="toolbar-actions"><button class="tool-button" id="clear-code">Clear</button><button class="tool-button" id="save-project">Save</button><button class="primary-button compact" id="run-code">▶ Run</button></div></div>
-  <div class="workspace-grid">
-    <div class="editor-panel"><div class="file-workspace"><aside class="file-sidebar"><div class="file-sidebar-head"><span>FILES</span><div><button id="new-file" type="button" title="New Python file" aria-label="Create Python file">＋</button><button id="rename-file" type="button" title="Rename selected file" aria-label="Rename selected Python file">✎</button><button id="delete-file" type="button" title="Delete selected file" aria-label="Delete selected Python file">×</button></div></div><div id="file-list" class="file-list"></div></aside><div class="editor-main"><div class="panel-head"><span>EDITOR</span><span class="muted" id="editor-language">Python</span></div><div class="mobile-editor-tools" id="mobile-editor-tools" aria-label="Python editing shortcuts"><button type="button" data-insert="    " aria-label="Insert indentation">Tab</button><button type="button" data-open="(" data-pair=")" aria-label="Insert parentheses">()</button><button type="button" data-open="[" data-pair="]" aria-label="Insert square brackets">[]</button><button type="button" data-open="{" data-pair="}" aria-label="Insert braces">{}</button><button type="button" data-insert=":" aria-label="Insert colon">:</button><button type="button" data-open="&quot;" data-pair="&quot;" aria-label="Insert double quotes">&quot;</button><button type="button" data-open="&#39;" data-pair="&#39;" aria-label="Insert single quotes">&#39;</button><button type="button" data-insert="=" aria-label="Insert equals">=</button><button type="button" data-insert="#" aria-label="Insert comment marker">#</button></div><div class="editor-wrap"><div class="line-numbers" id="line-numbers">1</div><pre class="code-highlight" id="code-highlight" aria-hidden="true"></pre><textarea id="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Python code editor">name = "Python Studio"
-numbers = [2, 4, 6, 8, 10]
-
-squares = [number ** 2 for number in numbers]
-
-print(f"Welcome to {name}!")
-print("Numbers:", numbers)
-print("Squares:", squares)</textarea><div id="autocomplete" class="autocomplete" role="listbox" aria-label="Python suggestions" hidden></div></div><div class="editor-foot"><span>Tab: indent · Enter: auto-indent · Ctrl/⌘ + Enter: run · Ctrl/⌘ + S: save</span><span id="char-count">0 characters</span></div></div></div></div>
-    <div class="output-panel"><div class="panel-head"><span>OUTPUT</span><div class="output-actions"><span id="run-time" class="muted">Ready</span><button class="icon-button" id="clear-output" title="Clear output">×</button></div></div><div class="console" id="console"><div class="console-welcome"><span class="console-symbol">›_</span><b>Ready when you are.</b><p>Press Run to execute your Python code. The first run downloads the Python runtime and may take a moment.</p></div></div><div class="console-foot"><span id="execution-state"><i class="status-dot"></i> Idle</span><button class="text-button" id="copy-output">Copy output</button></div></div>
-  </div>
-  <div class="below-editor"><div><b>Need a starting point?</b><span>Load an example into the editor.</span></div><div class="example-buttons"><button data-example="basics">Basics</button><button data-example="loops">Loops</button><button data-example="functions">Functions</button><button data-example="classes">Classes</button><button data-example="files">Files</button></div></div>
-  <div class="package-manager">
-    <div class="package-manager-copy"><b>Python packages</b><span>Install compatible packages from PyPI into this browser session.</span></div>
-    <div class="package-manager-controls"><input id="package-name" type="text" placeholder="Package name (e.g. requests)" aria-label="Python package name" maxlength="100"><button class="tool-button" id="install-package">＋ Install</button></div>
-    <p id="package-status" class="package-status" role="status" aria-live="polite">Packages are installed for this session and may need reinstalling after a page reload.</p>
-  </div>
-  <p class="runtime-note">Powered by <b>Pyodide</b>. Most pure-Python packages work; packages requiring native system services or unsupported browser capabilities may not.</p>
-</section>
-<section class="view" id="view-docs">
-  <div class="page-heading"><div><div class="eyebrow">LANGUAGE REFERENCE · PYTHON 3.14</div><h1>Python documentation</h1><p>The complete Python 3.14 reference is bundled here. Search and read the documentation without leaving this app.</p></div></div>
-  <div class="docs-layout"><nav class="docs-nav" id="docs-nav"><label class="docs-search-wrap"><span>⌕</span><input id="docs-search" type="search" placeholder="Search all Python documentation…" aria-label="Search Python documentation"></label><div class="docs-archive-tools"><p id="docs-archive-status" role="status" aria-live="polite">Loading the complete local Python 3.14 reference…</p></div><div id="official-doc-results" aria-live="polite"></div><div id="docs-topic-list"></div></nav><article class="doc-article" id="doc-article"></article></div>
-</section>
-<section class="view" id="view-lessons">
-  <div class="page-heading"><div><div class="eyebrow">LEARN BY DOING</div><h1>Guided lessons</h1><p>Small, practical steps. Every example can be sent straight to the playground.</p></div></div>
-  <div class="lesson-progress" aria-label="Lesson completion"><div class="lesson-progress-top"><b id="lesson-progress-label">0 of 11 lessons completed</b><button type="button" class="text-button" id="reset-lesson-progress">Reset progress</button></div><div class="lesson-progress-track"><div id="lesson-progress-fill" role="progressbar" aria-label="Lessons completed" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"></div></div></div><div class="lesson-layout"><div class="lesson-list" id="lesson-list"></div><article class="lesson-content" id="lesson-content"></article></div>
-</section>
-<section class="view" id="view-projects">
-  <div class="page-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h1>My projects</h1><p>Projects are stored locally in this browser. Export a backup to move them to another device.</p></div><button class="primary-button" id="new-project">＋ New project</button></div>
-  <div class="project-toolbar"><input id="project-search" type="search" placeholder="Search your projects…"><button class="secondary-button" id="export-projects">Export all</button><label class="secondary-button import-label">Import<input type="file" id="import-projects" accept=".json,application/json" hidden></label></div>
-  <div class="project-grid" id="project-grid"></div>
+<header class="topbar"><button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false">☰</button><div class="breadcrumbs"><span>Python Documentation</span><span class="crumb-sep">/</span><b>Python 3.14</b></div><div class="top-actions"><label class="version-label" for="docs-version">Version</label><select id="docs-version" aria-label="Documentation version" disabled><option value="3.14">Python 3.14</option></select><button class="quiet-button" id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">◐</button></div></header>
+<main id="main">
+<section class="page-heading"><div><div class="eyebrow">THE OFFICIAL LANGUAGE REFERENCE · HOSTED HERE</div><h1>Python documentation</h1><p>Search and read the complete Python 3.14 documentation without leaving this site.</p></div></section>
+<section class="docs-layout" aria-label="Python documentation browser">
+<nav class="docs-nav" aria-label="Search and topics"><label class="docs-search-wrap"><span aria-hidden="true">⌕</span><input id="docs-search" type="search" placeholder="Search all Python documentation…" aria-label="Search all Python documentation" autocomplete="off"></label><div class="docs-archive-tools"><p id="docs-archive-status" role="status" aria-live="polite">Loading the complete local Python 3.14 reference…</p><button id="retry-docs" class="text-button" type="button">Retry loading</button></div><div id="official-doc-results" aria-live="polite"></div></nav>
+<article class="doc-article" id="doc-article" aria-live="polite"></article>
 </section>
 </main>
-<footer><span>Python Studio</span><span>Built for learning, experimentation, and making things.</span></footer>
-</div>
-</div>
-<div class="toast" id="toast" role="status"></div>
-<dialog id="file-dialog" aria-labelledby="file-dialog-title"><form id="file-dialog-form"><div class="dialog-head"><div><div class="eyebrow">PROJECT FILES</div><h2 id="file-dialog-title">Create Python file</h2></div><button class="icon-button" id="file-dialog-close" type="button" aria-label="Close dialog">×</button></div><p id="file-dialog-message" class="file-dialog-message"></p><label id="file-dialog-label" for="file-dialog-name">Python filename</label><input id="file-dialog-name" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="helpers.py"><div class="dialog-actions"><button class="secondary-button" id="file-dialog-cancel" type="button">Cancel</button><button class="primary-button" id="file-dialog-submit" type="submit">Create file</button></div></form></dialog>
-<dialog id="save-dialog"><form method="dialog" id="save-form"><div class="dialog-head"><div><div class="eyebrow">SAVE YOUR WORK</div><h2>Save project</h2></div><button class="icon-button" value="cancel">×</button></div><label for="project-name">Project name</label><input id="project-name" maxlength="80" required placeholder="My Python project"><label for="project-description">Description <span class="muted">(optional)</span></label><input id="project-description" maxlength="180" placeholder="What does it do?"><div class="dialog-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="confirm-save" value="save">Save project</button></div></form></dialog>
+<footer><span>Python Documentation</span><span>Official Python 3.14 content · bundled for local search and reading</span></footer>
+</div></div>
 <script src="./app.js"></script>
 </body></html>

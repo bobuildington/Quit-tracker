@@ -127,6 +127,7 @@ class DocumentationHTML(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self.in_title and not self._skipping():
             self.title_parts.append(data)
+            return
         if not self._skipping():
             self.output.append(html.escape(data, quote=False))
 

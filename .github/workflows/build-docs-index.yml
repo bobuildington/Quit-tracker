@@ -34,17 +34,17 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Generate the single-file documentation index
+      - name: Generate the complete single-file documentation bundle
         run: python scripts/build_docs_index.py --version "${{ inputs.version || '3.14' }}"
       - name: Commit the generated index
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "docs/indexes/python-${{ inputs.version || '3.14' }}.json"
+          git add "docs/indexes/python-${{ inputs.version || '3.14' }}.json.gz"
           if git diff --cached --quiet; then
             echo "The documentation index is already up to date."
           else
-            git commit -m "Build Python ${{ inputs.version || '3.14' }} documentation search index"
+            git commit -m "Build complete Python ${{ inputs.version || '3.14' }} documentation bundle"
             git pull --rebase origin main
             git push origin main
           fi

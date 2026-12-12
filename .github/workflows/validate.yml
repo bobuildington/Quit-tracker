@@ -19,6 +19,8 @@ jobs:
           node-version: 20
       - name: Check application JavaScript syntax
         run: node --check app.js
+      - name: Test documentation text extraction
+        run: python tests/test_docs_index.py
       - name: Install browser test dependency
         run: |
           npm init -y

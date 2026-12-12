@@ -102,7 +102,7 @@ def main() -> None:
             name for name in bundle.namelist()
             if name.lower().endswith((".html", ".htm"))
             and "/_sources/" not in name
-            and not name.rsplit("/", 1)[-1].startswith("_")
+            and "/_static/" not in name
         ]
         if not any(prefix in name for name in names):
             raise SystemExit(f"Archive does not contain the expected {prefix} directory.")

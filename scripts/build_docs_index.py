@@ -212,7 +212,7 @@ def main() -> None:
             pages.append({
                 "path": relative,
                 "title": title,
-                "text": text.lower(),
+                "terms": "|" + "|".join(sorted(set(re.findall(r"[a-z0-9_]+", text.lower())))) + "|",
                 "snippet": text[:360],
                 "html": rendered,
             })

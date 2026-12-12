@@ -30,7 +30,7 @@ A mobile-friendly Python development workspace with a local Qwen coding assistan
 2. In another Termux session, serve this repository's files:
 
    ```sh
-   cd ~/pocket-python-studio
+   cd ~/pocket-python-ai-studio
    python -m http.server 5500 --bind 127.0.0.1
    ```
 

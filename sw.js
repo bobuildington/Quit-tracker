@@ -1,5 +1,5 @@
-const CACHE="python-studio-v25";
-const ASSETS=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon.svg"];
+const CACHE="python-studio-ai-v26";
+const ASSETS=["./","./index.html","./styles.css","./app.js","./ai.js","./manifest.webmanifest","./icon.svg"];
 
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));

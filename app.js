@@ -34,12 +34,36 @@ function renderSearch(query){
  box.innerHTML=shown.length?'<div class="docs-results-heading">'+matches.length.toLocaleString()+' matching pages</div>'+shown.map(({page})=>'<button class="official-doc-result" type="button" data-doc-path="'+esc(page.path)+'"><b>'+esc(page.title)+'</b><span>'+esc(page.path)+'</span><small>'+esc((page.snippet||"").slice(0,190))+'</small></button>').join(""):'<p class="docs-empty">No matching pages. Try fewer or different words.</p>';
 }
 function homePath(){return docsByPath.has("index.html")?"index.html":docsByPath.has("tutorial/index.html")?"tutorial/index.html":docsByPath.has("tutorial/introduction.html")?"tutorial/introduction.html":docs[0]?.path}
+function addCodeCopyButtons(){
+ const content=$("#doc-article .official-doc-content");
+ content.querySelectorAll("pre").forEach(pre=>{
+  if(pre.parentElement.classList.contains("docs-code-block"))return;
+  const wrapper=document.createElement("div");wrapper.className="docs-code-block";
+  pre.parentNode.insertBefore(wrapper,pre);wrapper.appendChild(pre);
+  const button=document.createElement("button");button.type="button";button.className="docs-copy-button";button.dataset.copyCode="";button.textContent="Copy";button.setAttribute("aria-label","Copy code example");
+  wrapper.appendChild(button);
+ });
+}
+function codeForClipboard(pre){
+ const raw=pre.innerText.replace(/\r/g,"").replace(/\n+$/,"");
+ const lines=raw.split("\n");
+ if(!lines.some(line=>/^\s*(>>>|\.\.\.) ?/.test(line)))return raw;
+ const copied=[];let reading=false;
+ for(const line of lines){
+  const primary=line.match(/^\s*>>> ?(.*)$/),continuation=line.match(/^\s*\.\.\. ?(.*)$/);
+  if(primary){reading=true;copied.push(primary[1]);continue}
+  if(continuation&&reading){copied.push(continuation[1]);continue}
+  reading=false;
+ }
+ return copied.join("\n").replace(/\n+$/,"");
+}
 function renderDoc(path,fragment=""){
  const page=docsByPath.get(path);
  if(!page){setStatus("This page is not included in the downloaded Python documentation archive.",true);return}
  currentPath=path;renderNavigation();
  const html=page.html.replace(/src="asset:([^"]+)"/g,(_,asset)=>'src="'+(assets[asset]||"")+'"');
  $("#doc-article").innerHTML='<div class="official-doc-toolbar"><button type="button" class="secondary-button" id="home-docs">⌂ Documentation home</button><span>'+esc(page.title)+'</span></div><div class="official-doc-content">'+html+'</div>';
+ addCodeCopyButtons();
  $("#doc-article").scrollTop=0;
  if(fragment)requestAnimationFrame(()=>document.getElementById(decodeURIComponent(fragment))?.scrollIntoView({block:"start"}));
  else window.scrollTo(0,0);
@@ -73,6 +97,12 @@ function init(){
  $("#official-doc-results").addEventListener("click",event=>{const button=event.target.closest("[data-doc-path]");if(button){renderDoc(button.dataset.docPath);closeMobileNav()}});
  $("#docs-topic-list").addEventListener("click",event=>{const button=event.target.closest("[data-doc-path]");if(button){renderDoc(button.dataset.docPath);closeMobileNav()}});
  $("#doc-article").addEventListener("click",event=>{
+  const copyButton=event.target.closest("[data-copy-code]");
+  if(copyButton){
+   const pre=copyButton.parentElement.querySelector("pre");
+   navigator.clipboard.writeText(codeForClipboard(pre)).then(()=>{copyButton.textContent="Copied";setTimeout(()=>{copyButton.textContent="Copy"},1400)}).catch(()=>{copyButton.textContent="Copy failed"});
+   return;
+  }
   if(event.target.closest("#home-docs")){renderDoc(homePath());return}
   const link=event.target.closest("[data-doc-link]");
   if(link){event.preventDefault();const [path,fragment=""]=link.dataset.docLink.split("#");renderDoc(path,fragment)}

@@ -20,6 +20,7 @@ from pathlib import Path
 
 class DocumentationText(HTMLParser):
     SKIP_TAGS = {"script", "style", "noscript", "svg", "nav", "header", "footer"}
+    VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
     SKIP_CLASSES = {
         "sphinxsidebar", "related", "headerlink", "footer", "wy-nav-side",
         "wy-side-nav-search", "breadcrumbs", "viewcode-link",
